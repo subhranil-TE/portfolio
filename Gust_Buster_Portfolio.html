@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GustBuster - D2C E-Commerce Growth & Performance Marketing Case Study</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0284c7',
+                            600: '#0369a1',
+                            700: '#075985',
+                            800: '#0c4a6e',
+                            900: '#082f49'
+                        },
+                        amber: {
+                            500: '#f59e0b',
+                            600: '#d97706'
+                        },
+                        navy: {
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#090d16'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            letter-spacing: -0.02em;
+        }
+        .card-base {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 1px 2px -1px rgba(0, 0, 0, 0.04);
+            border-radius: 1.25rem;
+        }
+        .card-hover:hover {
+            border-color: #cbd5e1;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+            transform: translateY(-2px);
+            transition: all 0.25s ease-in-out;
+        }
+        .gradient-heading {
+            background: linear-gradient(135deg, #0284c7 0%, #3b82f6 50%, #4f46e5 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 8mm 8mm 8mm 8mm;
+            }
+            *, *::before, *::after {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                color-adjust: exact !important;
+                box-sizing: border-box !important;
+            }
+            body {
+                background-color: #ffffff !important;
+                color: #0f172a !important;
+                font-size: 9pt !important;
+                line-height: 1.3 !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            header, nav, .no-print, #mobile-menu, #lightbox-modal, button {
+                display: none !important;
+            }
+            main {
+                max-width: 100% !important;
+                width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            .space-y-12 > :not([hidden]) ~ :not([hidden]),
+            .space-y-16 > :not([hidden]) ~ :not([hidden]),
+            .space-y-8 > :not([hidden]) ~ :not([hidden]) {
+                margin-top: 10px !important;
+                margin-bottom: 0 !important;
+            }
+            .space-y-6 > :not([hidden]) ~ :not([hidden]),
+            .space-y-4 > :not([hidden]) ~ :not([hidden]),
+            .space-y-3 > :not([hidden]) ~ :not([hidden]),
+            .space-y-2 > :not([hidden]) ~ :not([hidden]) {
+                margin-top: 5px !important;
+                margin-bottom: 0 !important;
+            }
+            .gap-8, .gap-6 {
+                gap: 8px !important;
+            }
+            .gap-5, .gap-4, .gap-3.5 {
+                gap: 6px !important;
+            }
+            section {
+                margin: 0 0 10px 0 !important;
+                padding: 10px 12px !important;
+                border-radius: 8px !important;
+                border: 1px solid #cbd5e1 !important;
+                box-shadow: none !important;
+                background: #ffffff !important;
+                page-break-inside: auto !important;
+                break-inside: auto !important;
+            }
+            .card-base {
+                box-shadow: none !important;
+                border: 1px solid #cbd5e1 !important;
+                border-radius: 6px !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+            h1, h2, h3 {
+                page-break-after: avoid !important;
+                break-after: avoid !important;
+            }
+            h1 {
+                font-size: 15pt !important;
+                line-height: 1.15 !important;
+                margin-bottom: 4px !important;
+            }
+            h2 {
+                font-size: 12pt !important;
+                line-height: 1.2 !important;
+                margin-bottom: 4px !important;
+            }
+            h3 {
+                font-size: 10.5pt !important;
+                line-height: 1.2 !important;
+                margin-bottom: 2px !important;
+            }
+            h4 {
+                font-size: 9.5pt !important;
+                margin-bottom: 2px !important;
+            }
+            p {
+                font-size: 8.5pt !important;
+                line-height: 1.25 !important;
+                margin-bottom: 3px !important;
+            }
+            table {
+                width: 100% !important;
+                font-size: 7pt !important;
+                border-collapse: collapse !important;
+            }
+            th, td {
+                padding: 2.5px 4px !important;
+                border: 1px solid #e2e8f0 !important;
+            }
+            tr {
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+            canvas {
+                max-height: 140px !important;
+                width: 100% !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+            .h-64, .h-72, .h-80 {
+                height: 140px !important;
+            }
+            img {
+                max-height: 140px !important;
+                object-fit: contain !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+            footer {
+                margin-top: 6px !important;
+                padding-top: 4px !important;
+                font-size: 7pt !important;
+                page-break-inside: avoid !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-sky-500 selection:text-white">
+
+    <!-- Top Sticky Responsive Navigation -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-4">
+                
+                <!-- Logo & Brand Info -->
+                <div class="flex items-center space-x-3 flex-shrink-0">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-tr from-sky-600 via-blue-600 to-indigo-700 flex items-center justify-center shadow-md shadow-sky-600/20 flex-shrink-0">
+                        <i data-lucide="umbrella" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="flex items-center space-x-2">
+                            <span class="font-extrabold text-base sm:text-lg text-slate-900 truncate font-display">GustBuster</span>
+                            <span class="hidden sm:inline-flex px-2 py-0.5 text-[11px] font-semibold rounded-full bg-sky-50 text-sky-700 border border-sky-200">
+                                E-Commerce Case Study
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-500 truncate hidden xs:block">World's #1 Windproof Umbrella & Outdoor Gear D2C Scale</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Smooth Navigation Links -->
+                <nav class="hidden lg:flex items-center space-x-1 text-xs font-semibold text-slate-600">
+                    <a href="#overview" class="px-3 py-2 rounded-lg hover:text-sky-600 hover:bg-slate-50 transition-colors">Overview</a>
+                    <a href="#hero-umbrellas" class="px-3 py-2 rounded-lg hover:text-sky-600 hover:bg-slate-50 transition-colors">Patented Lines</a>
+                    <a href="#shopify-performance" class="px-3 py-2 rounded-lg hover:text-sky-600 hover:bg-slate-50 transition-colors">Shopify Store Growth</a>
+                    <a href="#google-ads" class="px-3 py-2 rounded-lg hover:text-sky-600 hover:bg-slate-50 transition-colors">Google Ads & 6.59x ROAS</a>
+                    <a href="#meta-organic" class="px-3 py-2 rounded-lg hover:text-sky-600 hover:bg-slate-50 transition-colors">Meta & Organic SEO</a>
+                    <a href="#takeaways" class="px-3 py-2 rounded-lg hover:text-sky-600 hover:bg-slate-50 transition-colors">Takeaways</a>
+                </nav>
+
+                <!-- Actions: Visit Store & Print -->
+                <div class="flex items-center space-x-2.5 flex-shrink-0 no-print">
+                    <a href="https://gustbuster.com/" target="_blank" class="inline-flex items-center space-x-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700 transition-all">
+                        <i data-lucide="external-link" class="w-3.5 h-3.5 text-slate-500"></i>
+                        <span class="hidden sm:inline">Visit Store</span>
+                        <span class="sm:hidden">Store</span>
+                    </a>
+                    <button onclick="window.print()" class="inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-sky-600 to-indigo-700 hover:from-sky-500 hover:to-indigo-600 text-xs font-semibold text-white shadow-sm shadow-sky-600/30 transition-all">
+                        <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                        <span>Export / Print</span>
+                    </button>
+                    <!-- Mobile Hamburger Toggle -->
+                    <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- Mobile Navigation Drawer -->
+            <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 py-3 space-y-1 text-sm font-medium text-slate-700">
+                <a href="#overview" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Overview</a>
+                <a href="#hero-umbrellas" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Patented Umbrella Models</a>
+                <a href="#shopify-performance" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Shopify Store Growth</a>
+                <a href="#google-ads" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Google Ads & 6.59x ROAS</a>
+                <a href="#meta-organic" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Meta Ads & Organic Traffic</a>
+                <a href="#takeaways" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Strategic Takeaways</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Stream -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-12 sm:space-y-16">
+
+        <!-- 1. HERO & EXECUTIVE OVERVIEW -->
+        <section id="overview" class="card-base p-6 sm:p-10 lg:p-12 relative overflow-hidden bg-gradient-to-br from-white via-sky-50/40 to-indigo-50/30 border-slate-200">
+            <div class="relative z-10 space-y-8">
+                
+                <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-sky-100/80 border border-sky-200 text-sky-800 text-xs font-semibold">
+                    <span class="w-2 h-2 rounded-full bg-sky-600 animate-pulse"></span>
+                    <span>Patented Windproof Gear & E-Commerce Sales Portfolio</span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+                    <div class="lg:col-span-2 space-y-4">
+                        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
+                            Scaling Patented Windproof Umbrellas to <span class="gradient-heading">$56,176+ Shopify Revenue</span>
+                        </h1>
+                        <p class="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
+                            GustBuster (<a href="https://gustbuster.com/" target="_blank" class="text-sky-600 font-semibold hover:underline">gustbuster.com</a>) is the world's premier patented windproof umbrella brand—aeronautically wind tunnel tested to withstand 55+ mph winds, trusted by PGA Tour pros, luxury doormen, and outdoor enthusiasts. We scaled their D2C Shopify store through high-intent <strong>Google Ads (generating ROAS up to 6.59x), Meta visual traffic generation ($0.07 CPC), and organic Google Search optimization ($10.3K+ organic revenue)</strong>, while maintaining a high Average Order Value of <strong>$87.14 – $100.09</strong>.
+                        </p>
+
+                        <!-- Client Tags -->
+                        <div class="flex flex-wrap gap-2.5 pt-2">
+                            <span class="inline-flex items-center px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-700 shadow-xs">
+                                <i data-lucide="shield" class="w-3.5 h-3.5 text-sky-600 mr-1.5"></i> Patented Wind-Release Teardrop Technology
+                            </span>
+                            <span class="inline-flex items-center px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-700 shadow-xs">
+                                <i data-lucide="shopping-bag" class="w-3.5 h-3.5 text-indigo-600 mr-1.5"></i> D2C Shopify Store & PGA Tour Wholesale
+                            </span>
+                            <span class="inline-flex items-center px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-700 shadow-xs">
+                                <i data-lucide="award" class="w-3.5 h-3.5 text-amber-600 mr-1.5"></i> Endorsed by Top Golfers & Weather Experts
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Client Objective Callout Box -->
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm space-y-3.5">
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center">
+                            <i data-lucide="sparkles" class="w-4 h-4 text-sky-600 mr-1.5"></i> Strategic E-Commerce Goals
+                        </h3>
+                        <ul class="space-y-2.5 text-xs text-slate-600">
+                            <li class="flex items-start">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-sky-600 mr-2 flex-shrink-0 mt-0.5"></i>
+                                <span><strong>High-ROAS Google Ads:</strong> Capture commercial purchase intent for windproof & golf umbrellas with high return on ad spend.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-sky-600 mr-2 flex-shrink-0 mt-0.5"></i>
+                                <span><strong>AOV Optimization:</strong> Protect premium margins and maintain $87 – $100+ Average Order Value.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-sky-600 mr-2 flex-shrink-0 mt-0.5"></i>
+                                <span><strong>Meta Traffic Efficiency:</strong> Drive low-cost visual traffic ($0.07 CPC) highlighting wind-tunnel resistance.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-sky-600 mr-2 flex-shrink-0 mt-0.5"></i>
+                                <span><strong>Organic & Community SEO:</strong> Scale organic search rankings and viral Reddit recommendations.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 6 Core KPI Hero Cards -->
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3.5 sm:gap-4 pt-6 border-t border-slate-200">
+                    
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200 text-center shadow-xs card-hover">
+                        <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">Shopify Store Sales</span>
+                        <div class="text-2xl sm:text-3xl font-extrabold text-sky-600 font-display mt-0.5">$56,176</div>
+                        <span class="text-[11px] text-sky-700 font-semibold flex items-center justify-center mt-1">
+                            <i data-lucide="shopping-cart" class="w-3 h-3 mr-1"></i> 538 Total Orders
+                        </span>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200 text-center shadow-xs card-hover">
+                        <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">Peak Google ROAS</span>
+                        <div class="text-2xl sm:text-3xl font-extrabold text-emerald-600 font-display mt-0.5">6.59x</div>
+                        <span class="text-[11px] text-emerald-700 font-semibold mt-1 block">High Profitability</span>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200 text-center shadow-xs card-hover">
+                        <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">Average Order Value</span>
+                        <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display mt-0.5">$100.09</div>
+                        <span class="text-[11px] text-slate-500 font-medium mt-1 block">Peak AOV Month</span>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200 text-center shadow-xs card-hover">
+                        <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">Organic SEO Revenue</span>
+                        <div class="text-2xl sm:text-3xl font-extrabold text-indigo-600 font-display mt-0.5">$10,374</div>
+                        <span class="text-[11px] text-indigo-700 font-medium mt-1 block">Google Search & Reddit</span>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200 text-center shadow-xs card-hover">
+                        <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">Repeat Customer Rate</span>
+                        <div class="text-2xl sm:text-3xl font-extrabold text-amber-600 font-display mt-0.5">37.0%</div>
+                        <span class="text-[11px] text-amber-700 font-medium mt-1 block">High Brand Loyalty</span>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200 text-center shadow-xs card-hover">
+                        <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">Meta Ads CPC</span>
+                        <div class="text-2xl sm:text-3xl font-extrabold text-purple-600 font-display mt-0.5">$0.07</div>
+                        <span class="text-[11px] text-purple-700 font-medium mt-1 block">Up to 8.93% CTR</span>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 2. PATENTED UMBRELLA MODELS & HERO SKUS -->
+        <section id="hero-umbrellas" class="card-base p-6 sm:p-10 space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+                <div>
+                    <div class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-md bg-sky-50 text-sky-700 text-xs font-bold mb-1.5 border border-sky-100">
+                        <i data-lucide="award" class="w-3.5 h-3.5"></i>
+                        <span>Patented Product Catalog</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Flagship Wind-Defying Umbrella Collections</h2>
+                </div>
+            </div>
+
+            <!-- Product Category Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- SKU 1 -->
+                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3 card-hover">
+                    <div class="flex justify-between items-start">
+                        <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center font-bold">
+                            <i data-lucide="briefcase" class="w-5 h-5"></i>
+                        </div>
+                        <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-sky-100 text-sky-800">Everyday Metro</span>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900">Metro 43" Windproof Folding</h3>
+                        <span class="text-xs text-slate-500">Automatic Open / Compact Travel</span>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Compact briefcase and backpack design featuring GustBuster’s patented teardrop wind-release vents. Does not flip inside out in turbulent city winds.
+                    </p>
+                    <div class="pt-2 border-t border-slate-200 text-[11px] font-semibold text-sky-700 flex justify-between">
+                        <span>High Volume D2C</span>
+                        <span>$87+ AOV</span>
+                    </div>
+                </div>
+
+                <!-- SKU 2 -->
+                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3 card-hover">
+                    <div class="flex justify-between items-start">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">
+                            <i data-lucide="flag" class="w-5 h-5"></i>
+                        </div>
+                        <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800">#1 on PGA Tour</span>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900">Pro Series 62" Golf Umbrella</h3>
+                        <span class="text-xs text-slate-500">PGA Tour & Tournament Standard</span>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        The umbrella used by more PGA Tour, LPGA Tour, and Champions Tour players than all other brands combined. Carbon-fiber ribs and lightning-resistant design.
+                    </p>
+                    <div class="pt-2 border-t border-slate-200 text-[11px] font-semibold text-emerald-700 flex justify-between">
+                        <span>High-ROAS Hero</span>
+                        <span>6.59x ROAS</span>
+                    </div>
+                </div>
+
+                <!-- SKU 3 -->
+                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3 card-hover">
+                    <div class="flex justify-between items-start">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold">
+                            <i data-lucide="shield-check" class="w-5 h-5"></i>
+                        </div>
+                        <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-100 text-indigo-800">Max Coverage</span>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900">Doorman 68" Heavy-Duty</h3>
+                        <span class="text-xs text-slate-500">Luxury Hospitality & Valet</span>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Gigantic 68-inch canopy built for 5-star hotels, luxury residential doormen, and extreme weather events. Maximum dual-canopy airflow capacity.
+                    </p>
+                    <div class="pt-2 border-t border-slate-200 text-[11px] font-semibold text-indigo-700 flex justify-between">
+                        <span>Premium AOV</span>
+                        <span>$100+ AOV</span>
+                    </div>
+                </div>
+
+                <!-- SKU 4 -->
+                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3 card-hover">
+                    <div class="flex justify-between items-start">
+                        <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold">
+                            <i data-lucide="sun" class="w-5 h-5"></i>
+                        </div>
+                        <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800">UV 55+ Sun Protection</span>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900">SunBLOK UV & Heat Shield</h3>
+                        <span class="text-xs text-slate-500">Blocks 99% UVA / UVB Rays</span>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Reflective metallic silver coating blocking ultraviolet rays and reducing temperature under the canopy by up to 10 degrees. Spring/Summer sales driver.
+                    </p>
+                    <div class="pt-2 border-t border-slate-200 text-[11px] font-semibold text-amber-700 flex justify-between">
+                        <span>Year-Round Demand</span>
+                        <span>High Repeat LTV</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. SHOPIFY STORE PERFORMANCE & RETENTION -->
+        <section id="shopify-performance" class="card-base p-6 sm:p-10 space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+                <div>
+                    <div class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-xs font-bold mb-1.5 border border-emerald-100">
+                        <i data-lucide="trending-up" class="w-3.5 h-3.5"></i>
+                        <span>Shopify Store Analytics</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Shopify Revenue Trajectory & Order Dynamics</h2>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="bg-slate-50/70 p-5 rounded-2xl border border-slate-200">
+                    <h4 class="text-sm font-bold text-slate-800 mb-4 flex items-center">
+                        <i data-lucide="bar-chart-2" class="w-4 h-4 text-sky-600 mr-2"></i> Monthly Store Sales ($) & Total Orders
+                    </h4>
+                    <div class="h-64 w-full">
+                        <canvas id="shopifyMonthlyChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="bg-slate-50/70 p-5 rounded-2xl border border-slate-200">
+                    <h4 class="text-sm font-bold text-slate-800 mb-4 flex items-center">
+                        <i data-lucide="pie-chart" class="w-4 h-4 text-indigo-600 mr-2"></i> Revenue Distribution by Channel
+                    </h4>
+                    <div class="h-64 w-full">
+                        <canvas id="channelRevenueChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Monthly Detailed Performance Table -->
+            <div class="space-y-3">
+                <h4 class="text-sm font-bold text-slate-800 flex items-center">
+                    <i data-lucide="calendar" class="w-4 h-4 text-sky-600 mr-2"></i> Audited Monthly Shopify Performance Breakdown
+                </h4>
+                <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                    <table class="w-full text-xs text-left text-slate-700">
+                        <thead class="text-[11px] uppercase bg-slate-100 text-slate-600 border-b border-slate-200">
+                            <tr>
+                                <th class="px-4 py-3 font-bold">Month</th>
+                                <th class="px-4 py-3 font-bold">Store Sessions</th>
+                                <th class="px-4 py-3 font-bold">Add to Cart</th>
+                                <th class="px-4 py-3 font-bold">Checkouts</th>
+                                <th class="px-4 py-3 font-bold">Total Orders</th>
+                                <th class="px-4 py-3 font-bold">Total Sales ($)</th>
+                                <th class="px-4 py-3 font-bold">Conv. Rate (%)</th>
+                                <th class="px-4 py-3 font-bold">Avg Order Value</th>
+                                <th class="px-4 py-3 font-bold">Returning Customer</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 bg-white">
+                            <tr class="hover:bg-slate-50/80">
+                                <td class="px-4 py-2.5 font-bold text-slate-900">December</td>
+                                <td class="px-4 py-2.5">7,589</td>
+                                <td class="px-4 py-2.5">411</td>
+                                <td class="px-4 py-2.5">184</td>
+                                <td class="px-4 py-2.5 font-bold text-sky-600">198 Orders</td>
+                                <td class="px-4 py-2.5 font-extrabold text-slate-900">$19,391.32</td>
+                                <td class="px-4 py-2.5 font-semibold text-emerald-600">2.42%</td>
+                                <td class="px-4 py-2.5 font-semibold">$87.14</td>
+                                <td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-sky-100 text-sky-800">14.0%</span></td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/80">
+                                <td class="px-4 py-2.5 font-bold text-slate-900">January</td>
+                                <td class="px-4 py-2.5">5,358</td>
+                                <td class="px-4 py-2.5">340</td>
+                                <td class="px-4 py-2.5">91</td>
+                                <td class="px-4 py-2.5 font-bold text-sky-600">100 Orders</td>
+                                <td class="px-4 py-2.5 font-extrabold text-slate-900">$8,977.00</td>
+                                <td class="px-4 py-2.5 font-semibold text-emerald-600">1.69%</td>
+                                <td class="px-4 py-2.5 font-semibold">$77.72</td>
+                                <td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800">29.0% High Loyalty</span></td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/80">
+                                <td class="px-4 py-2.5 font-bold text-slate-900">February</td>
+                                <td class="px-4 py-2.5">4,988</td>
+                                <td class="px-4 py-2.5">179</td>
+                                <td class="px-4 py-2.5">49</td>
+                                <td class="px-4 py-2.5 font-bold text-sky-600">52 Orders</td>
+                                <td class="px-4 py-2.5 font-extrabold text-slate-900">$5,566.84</td>
+                                <td class="px-4 py-2.5">0.98%</td>
+                                <td class="px-4 py-2.5 font-semibold">$98.02</td>
+                                <td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-100 text-slate-700">7.5%</span></td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/80">
+                                <td class="px-4 py-2.5 font-bold text-slate-900">March</td>
+                                <td class="px-4 py-2.5">6,570</td>
+                                <td class="px-4 py-2.5">301</td>
+                                <td class="px-4 py-2.5">71</td>
+                                <td class="px-4 py-2.5 font-bold text-sky-600">81 Orders</td>
+                                <td class="px-4 py-2.5 font-extrabold text-slate-900">$8,665.32</td>
+                                <td class="px-4 py-2.5 font-semibold text-emerald-600">1.08%</td>
+                                <td class="px-4 py-2.5 font-semibold">$98.63</td>
+                                <td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-100 text-slate-700">8.8%</span></td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/80">
+                                <td class="px-4 py-2.5 font-bold text-slate-900">April</td>
+                                <td class="px-4 py-2.5">5,272</td>
+                                <td class="px-4 py-2.5">267</td>
+                                <td class="px-4 py-2.5">70</td>
+                                <td class="px-4 py-2.5 font-bold text-sky-600">74 Orders</td>
+                                <td class="px-4 py-2.5 font-extrabold text-slate-900">$8,148.55</td>
+                                <td class="px-4 py-2.5 font-semibold text-emerald-600">1.32%</td>
+                                <td class="px-4 py-2.5 font-semibold">$98.85</td>
+                                <td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-100 text-slate-700">8.2%</span></td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/80">
+                                <td class="px-4 py-2.5 font-bold text-slate-900">May</td>
+                                <td class="px-4 py-2.5 font-bold text-sky-600">17,510</td>
+                                <td class="px-4 py-2.5">337</td>
+                                <td class="px-4 py-2.5">96</td>
+                                <td class="px-4 py-2.5 font-bold text-sky-600">107 Orders</td>
+                                <td class="px-4 py-2.5 font-extrabold text-slate-900">$11,771.39</td>
+                                <td class="px-4 py-2.5">0.54%</td>
+                                <td class="px-4 py-2.5 font-extrabold text-emerald-700">$100.09 Peak</td>
+                                <td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-100 text-slate-700">9.4%</span></td>
+                            </tr>
+                            <tr class="bg-slate-100 font-bold text-slate-900 border-t-2 border-slate-300">
+                                <td class="px-4 py-3">TOTAL AUDITED</td>
+                                <td class="px-4 py-3">49,500+</td>
+                                <td class="px-4 py-3">1,880+</td>
+                                <td class="px-4 py-3">569</td>
+                                <td class="px-4 py-3 text-sky-700 font-extrabold">538 Orders</td>
+                                <td class="px-4 py-3 text-emerald-700 text-sm font-extrabold">$56,176.11</td>
+                                <td class="px-4 py-3">1.25% Avg</td>
+                                <td class="px-4 py-3 font-extrabold text-slate-900">$93.40 Avg AOV</td>
+                                <td class="px-4 py-3"><span class="px-2.5 py-0.5 rounded-full text-xs bg-sky-600 text-white font-bold">14.6% Avg Repeat</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. GOOGLE ADS & 6.59X ROAS ENGINE -->
+        <section id="google-ads" class="card-base p-6 sm:p-10 space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+                <div>
+                    <div class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-xs font-bold mb-1.5 border border-indigo-100">
+                        <i data-lucide="crosshair" class="w-3.5 h-3.5"></i>
+                        <span>High-Intent Google Ads & Shopping Engine</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Google Ads Weekly Scaling & Peak ROAS</h2>
+                </div>
+            </div>
+
+            <!-- ROAS Multiplier Highlight Cards -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center">
+                    <span class="text-xs text-slate-500 font-medium">Peak Campaign ROAS</span>
+                    <div class="text-2xl font-extrabold text-emerald-600 font-display mt-0.5">6.59x</div>
+                    <span class="text-[11px] text-emerald-700 font-semibold">Jan Scaling Week</span>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center">
+                    <span class="text-xs text-slate-500 font-medium">Secondary Peak ROAS</span>
+                    <div class="text-2xl font-extrabold text-emerald-600 font-display mt-0.5">6.26x</div>
+                    <span class="text-[11px] text-emerald-700 font-semibold">April High-Intent</span>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center">
+                    <span class="text-xs text-slate-500 font-medium">Spring Campaign ROAS</span>
+                    <div class="text-2xl font-extrabold text-sky-600 font-display mt-0.5">5.25x</div>
+                    <span class="text-[11px] text-sky-700 font-semibold">May Golf Season</span>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center">
+                    <span class="text-xs text-slate-500 font-medium">Direct Google Ad Sales</span>
+                    <div class="text-2xl font-extrabold text-indigo-600 font-display mt-0.5">$7,473</div>
+                    <span class="text-[11px] text-indigo-700 font-semibold">High Margin Orders</span>
+                </div>
+            </div>
+
+            <!-- Google Ads Table -->
+            <div class="space-y-3">
+                <h4 class="text-sm font-bold text-slate-800 flex items-center">
+                    <i data-lucide="table" class="w-4 h-4 text-indigo-600 mr-2"></i> Audited Google Ads Weekly Performance
+                </h4>
+                <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                    <table class="w-full text-xs text-left text-slate-700">
+                        <thead class="text-[11px] uppercase bg-slate-100 text-slate-600 border-b border-slate-200">
+                            <tr>
+                                <th class="px-4 py-3 font-bold">Campaign Week</th>
+                                <th class="px-4 py-3 font-bold">Impressions</th>
+                                <th class="px-4 py-3 font-bold">Clicks</th>
+                                <th class="px-4 py-3 font-bold">Avg CPC</th>
+                                <th class="px-4 py-3 font-bold">Ad Spend ($)</th>
+                                <th class="px-4 py-3 font-bold">Cost / Conv ($)</th>
+                                <th class="px-4 py-3 font-bold">Direct Sales ($)</th>
+                                <th class="px-4 py-3 font-bold">Direct ROAS Multiplier</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 bg-white">
+                            <tr class="hover:bg-slate-50/80">
+                                <td class="px-4 py-2.5 font-medium text-slate-900">28 Dec - 4 Jan</td>
+                                <td class="px-4 py-2.5">23,959</td>
+                                <td class="px-4 py-2.5">260</td>
+                                <td class="px-4 py-2.5">$0.25</td>
+                                <td class="px-4 py-2.5">$66.21</td>
+                                <td class="px-4 py-2.5 font-bold text-emerald-600">$7.36</td>
+                                <td class="px-4 py-2.5">$277.35</td>
+                                <td class="px-4 py-2.5 font-extrabold text-emerald-600">4.19x ROAS</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/80">
+                                <td class="px-4 py-2.5 font-bold text-slate-900">5 Jan - 12 Jan</td>
+                                <td class="px-4 py-2.5">33,574</td>
+                                <td class="px-4 py-2.5">389</td>
+                                <td class="px-4 py-2.5 font-bold text-emerald-600">$0.23</td>
+                                <td class="px-4 py-2.5">$77.56</td>
+                                <td class="px-4 py-2.5 font-bold text-emerald-600">$12.56</td>
+                                <td class="px-4 py-2.5 font-bold text-slate-900">$511.41</td>
+                                <td class="px-4 py-2.5 font-extrabold text-emerald-700 bg-emerald-50">6.59x Peak ROAS</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/80">
+                                <td class="px-4 py-2.5 font-medium text-slate-900">2 Mar - 9 Mar</td>
+                                <td class="px-4 py-2.5">59,593</td>
+                                <td class="px-4 py-2.5 font-bold text-sky-600">1,435</td>
+                                <td class="px-4 py-2.5">$0.29</td>
+                                <td class="px-4 py-2.5">$415.00</td>
+                                <td class="px-4 py-2.5 font-bold text-emerald-600">$14.84</td>
+                                <td class="px-4 py-2.5 font-bold text-slate-900">$802.65</td>
+                                <td class="px-4 py-2.5 font-semibold text-sky-700">1.93x ROAS</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/80">
+                                <td class="px-4 py-2.5 font-medium text-slate-900">10 Mar - 17 Mar</td>
+                                <td class="px-4 py-2.5">45,528</td>
+                                <td class="px-4 py-2.5">868</td>
+                                <td class="px-4 py-2.5">$0.36</td>
+                                <td class="px-4 py-2.5">$314.00</td>
+                                <td class="px-4 py-2.5">$52.27</td>
+                                <td class="px-4 py-2.5 font-bold text-slate-900">$973.48</td>
+                                <td class="px-4 py-2.5 font-bold text-emerald-600">3.10x ROAS</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/80">
+                                <td class="px-4 py-2.5 font-medium text-slate-900">26 Mar - 2 Apr</td>
+                                <td class="px-4 py-2.5">7,376</td>
+                                <td class="px-4 py-2.5">166</td>
+                                <td class="px-4 py-2.5">$0.49</td>
+                                <td class="px-4 py-2.5">$80.78</td>
+                                <td class="px-4 py-2.5 font-bold text-emerald-600">$16.16</td>
+                                <td class="px-4 py-2.5">$389.50</td>
+                                <td class="px-4 py-2.5 font-bold text-emerald-600">4.82x ROAS</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/80">
+                                <td class="px-4 py-2.5 font-medium text-slate-900">8 Apr - 15 Apr</td>
+                                <td class="px-4 py-2.5">6,196</td>
+                                <td class="px-4 py-2.5">170</td>
+                                <td class="px-4 py-2.5">$0.63</td>
+                                <td class="px-4 py-2.5">$107.92</td>
+                                <td class="px-4 py-2.5 font-bold text-emerald-600">$15.42</td>
+                                <td class="px-4 py-2.5 font-bold text-slate-900">$561.91</td>
+                                <td class="px-4 py-2.5 font-extrabold text-emerald-600">5.21x ROAS</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/80">
+                                <td class="px-4 py-2.5 font-bold text-slate-900">23 Apr - 29 Apr</td>
+                                <td class="px-4 py-2.5">7,963</td>
+                                <td class="px-4 py-2.5">231</td>
+                                <td class="px-4 py-2.5">$0.62</td>
+                                <td class="px-4 py-2.5">$143.00</td>
+                                <td class="px-4 py-2.5 font-bold text-emerald-600">$15.89</td>
+                                <td class="px-4 py-2.5 font-bold text-slate-900">$894.90</td>
+                                <td class="px-4 py-2.5 font-extrabold text-emerald-700 bg-emerald-50">6.26x Peak ROAS</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/80">
+                                <td class="px-4 py-2.5 font-medium text-slate-900">5 May - 13 May</td>
+                                <td class="px-4 py-2.5">9,158</td>
+                                <td class="px-4 py-2.5">264</td>
+                                <td class="px-4 py-2.5">$0.57</td>
+                                <td class="px-4 py-2.5">$152.00</td>
+                                <td class="px-4 py-2.5">$30.31</td>
+                                <td class="px-4 py-2.5 font-bold text-slate-900">$687.15</td>
+                                <td class="px-4 py-2.5 font-bold text-emerald-600">4.52x ROAS</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/80">
+                                <td class="px-4 py-2.5 font-medium text-slate-900">14 May - 21 May</td>
+                                <td class="px-4 py-2.5">4,374</td>
+                                <td class="px-4 py-2.5">112</td>
+                                <td class="px-4 py-2.5">$0.67</td>
+                                <td class="px-4 py-2.5">$74.63</td>
+                                <td class="px-4 py-2.5 font-bold text-emerald-600">$24.88</td>
+                                <td class="px-4 py-2.5">$391.91</td>
+                                <td class="px-4 py-2.5 font-extrabold text-emerald-600">5.25x ROAS</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. META ADS & ORGANIC SEO SEARCH GROWTH -->
+        <section id="meta-organic" class="card-base p-6 sm:p-10 space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+                <div>
+                    <div class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-md bg-amber-50 text-amber-700 text-xs font-bold mb-1.5 border border-amber-100">
+                        <i data-lucide="globe-2" class="w-3.5 h-3.5"></i>
+                        <span>Meta & Organic Search Acquisition</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Meta Video Traffic & Organic SEO Sales</h2>
+                </div>
+            </div>
+
+            <!-- Meta & Organic Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Meta Ads Performance -->
+                <div class="space-y-3">
+                    <h4 class="text-sm font-bold text-slate-800 flex items-center">
+                        <i data-lucide="share-2" class="w-4 h-4 text-sky-600 mr-2"></i> Meta Video Demonstration & Traffic Performance
+                    </h4>
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                        <div class="grid grid-cols-3 gap-2 text-center">
+                            <div class="p-2.5 rounded-xl bg-white border border-slate-200">
+                                <span class="text-[10px] text-slate-500 font-medium block">Avg. CPC</span>
+                                <span class="text-base font-extrabold text-emerald-600">$0.07</span>
+                            </div>
+                            <div class="p-2.5 rounded-xl bg-white border border-slate-200">
+                                <span class="text-[10px] text-slate-500 font-medium block">Peak CTR</span>
+                                <span class="text-base font-extrabold text-sky-600">8.93%</span>
+                            </div>
+                            <div class="p-2.5 rounded-xl bg-white border border-slate-200">
+                                <span class="text-[10px] text-slate-500 font-medium block">Ad Impressions</span>
+                                <span class="text-base font-extrabold text-indigo-600">65.2K+</span>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Visual demonstration campaigns highlighting wind-tunnel testing and PGA Tour player testimonials generated ultra-high click-through rates (5.5% – 8.93%) at exceptionally low CPCs ($0.07 – $0.10), fueling store traffic that drove $4,806.91 in weekly Shopify revenue.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Organic Search Breakdown -->
+                <div class="space-y-3">
+                    <h4 class="text-sm font-bold text-slate-800 flex items-center">
+                        <i data-lucide="search" class="w-4 h-4 text-emerald-600 mr-2"></i> Organic Search & Reddit Community Breakdown ($10.3K+)
+                    </h4>
+                    <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                        <table class="w-full text-xs text-left text-slate-700">
+                            <thead class="text-[10px] uppercase bg-slate-100 text-slate-600 border-b border-slate-200">
+                                <tr>
+                                    <th class="px-3 py-2 font-bold">Channel</th>
+                                    <th class="px-3 py-2 font-bold">Month</th>
+                                    <th class="px-3 py-2 font-bold">Sessions</th>
+                                    <th class="px-3 py-2 font-bold">Orders</th>
+                                    <th class="px-3 py-2 font-bold">Sales ($)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 bg-white">
+                                <tr>
+                                    <td class="px-3 py-1.5 font-semibold text-slate-900">Google Search</td>
+                                    <td class="px-3 py-1.5">May</td>
+                                    <td class="px-3 py-1.5">2,296</td>
+                                    <td class="px-3 py-1.5 font-bold text-sky-600">36 Orders</td>
+                                    <td class="px-3 py-1.5 font-extrabold text-emerald-600">$3,491.45</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-3 py-1.5 font-semibold text-slate-900">Google Search</td>
+                                    <td class="px-3 py-1.5">April</td>
+                                    <td class="px-3 py-1.5">1,748</td>
+                                    <td class="px-3 py-1.5 font-bold text-sky-600">20 Orders</td>
+                                    <td class="px-3 py-1.5 font-extrabold text-emerald-600">$1,954.74</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-3 py-1.5 font-semibold text-slate-900">Google Search</td>
+                                    <td class="px-3 py-1.5">March</td>
+                                    <td class="px-3 py-1.5">1,091</td>
+                                    <td class="px-3 py-1.5 font-bold text-sky-600">17 Orders</td>
+                                    <td class="px-3 py-1.5 font-extrabold text-emerald-600">$1,831.00</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-3 py-1.5 font-semibold text-slate-900">Google Search</td>
+                                    <td class="px-3 py-1.5">January</td>
+                                    <td class="px-3 py-1.5">953</td>
+                                    <td class="px-3 py-1.5 font-bold text-sky-600">21 Orders</td>
+                                    <td class="px-3 py-1.5 font-extrabold text-emerald-600">$1,830.12</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-3 py-1.5 font-semibold text-slate-900">Reddit Referral</td>
+                                    <td class="px-3 py-1.5">May</td>
+                                    <td class="px-3 py-1.5 font-bold text-indigo-600">2,187</td>
+                                    <td class="px-3 py-1.5">2 Orders</td>
+                                    <td class="px-3 py-1.5">$111.00</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. STRATEGIC TAKEAWAYS -->
+        <section id="takeaways" class="card-base p-8 sm:p-10 bg-gradient-to-r from-slate-900 via-sky-950 to-slate-900 text-white space-y-6">
+            <div class="flex items-center space-x-3">
+                <div class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center text-sky-400 border border-white/10">
+                    <i data-lucide="award" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h3 class="text-xl sm:text-2xl font-bold font-display">Strategic E-Commerce Takeaways</h3>
+                    <p class="text-xs text-slate-300">How GustBuster scaled direct brand revenue and high ROAS multipliers</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 text-xs">
+                <div class="p-4 rounded-xl bg-white/5 border border-white/10 space-y-2">
+                    <span class="font-bold text-sky-400 text-sm block">1. High-Intent ROAS Multipliers</span>
+                    <p class="text-slate-300 leading-relaxed">
+                        By isolating high-commercial keywords (<em>"best windproof umbrella"</em>, <em>"golf umbrella PGA"</em>), Google Ads delivered consistent returns peaking at <strong>6.59x ROAS</strong>.
+                    </p>
+                </div>
+                <div class="p-4 rounded-xl bg-white/5 border border-white/10 space-y-2">
+                    <span class="font-bold text-emerald-400 text-sm block">2. High AOV & Repeat Loyalty</span>
+                    <p class="text-slate-300 leading-relaxed">
+                        AOV remained strong between <strong>$87.14 – $100.09</strong>, while returning customer rates reached up to <strong>37%</strong> as golf clubs and families bought multi-umbrella packs.
+                    </p>
+                </div>
+                <div class="p-4 rounded-xl bg-white/5 border border-white/10 space-y-2">
+                    <span class="font-bold text-amber-400 text-sm block">3. Multi-Channel Demand Engine</span>
+                    <p class="text-slate-300 leading-relaxed">
+                        A balanced mix of Google Shopping, Meta video discovery ($0.07 CPC), and organic SEO produced <strong>$56,176.11 in audited Shopify sales</strong>.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Clean Footer -->
+    <footer class="mt-12 border-t border-slate-200 bg-white py-8 text-center text-xs text-slate-500 space-y-1.5">
+        <p class="font-semibold text-slate-700">GustBuster &bull; Confidential D2C E-Commerce Growth Case Study</p>
+        <p class="text-slate-400">&copy; 2026 Performance Marketing & Digital Growth Portfolio. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Scripts for Charts and Responsive Navigation -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Setup Chart.js Charts for Light Theme
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // Chart 1: Shopify Monthly Revenue & Orders
+            const ctx1 = document.getElementById('shopifyMonthlyChart').getContext('2d');
+            new Chart(ctx1, {
+                type: 'bar',
+                data: {
+                    labels: ['December', 'January', 'February', 'March', 'April', 'May'],
+                    datasets: [
+                        {
+                            label: 'Store Revenue ($)',
+                            data: [19391, 8977, 5566, 8665, 8148, 11771],
+                            backgroundColor: '#0284c7',
+                            borderRadius: 6,
+                            yAxisID: 'y'
+                        },
+                        {
+                            type: 'line',
+                            label: 'Total Orders',
+                            data: [198, 100, 52, 81, 74, 107],
+                            borderColor: '#10b981',
+                            borderWidth: 2,
+                            tension: 0.3,
+                            yAxisID: 'y1',
+                            pointRadius: 4,
+                            pointBackgroundColor: '#10b981'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: { mode: 'index', intersect: false },
+                    plugins: {
+                        legend: { labels: { color: '#475569', font: { size: 11, weight: '600' } } }
+                    },
+                    scales: {
+                        x: { grid: { color: '#f1f5f9' }, ticks: { color: '#64748b', font: { size: 10 } } },
+                        y: {
+                            type: 'linear',
+                            display: true,
+                            position: 'left',
+                            title: { display: true, text: 'Revenue ($)', color: '#0284c7', font: { size: 10, weight: 'bold' } },
+                            grid: { color: '#f1f5f9' },
+                            ticks: { color: '#64748b', font: { size: 10 } }
+                        },
+                        y1: {
+                            type: 'linear',
+                            display: true,
+                            position: 'right',
+                            title: { display: true, text: 'Orders', color: '#10b981', font: { size: 10, weight: 'bold' } },
+                            grid: { drawOnChartArea: false },
+                            ticks: { color: '#64748b', font: { size: 10 } }
+                        }
+                    }
+                }
+            });
+
+            // Chart 2: Channel Revenue Share
+            const ctx2 = document.getElementById('channelRevenueChart').getContext('2d');
+            new Chart(ctx2, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Shopify Direct Sales ($38,328)', 'Organic SEO Search ($10,374)', 'Google Ads Direct ($7,474)'],
+                    datasets: [{
+                        data: [38328, 10374, 7474],
+                        backgroundColor: ['#0284c7', '#10b981', '#6366f1'],
+                        borderWidth: 2,
+                        borderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { color: '#475569', font: { size: 10 } } }
+                    }
+                }
+            });
+
+        });
+    </script>
+</body>
+</html>
