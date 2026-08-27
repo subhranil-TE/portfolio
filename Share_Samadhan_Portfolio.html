@@ -84,17 +84,137 @@
         ::-webkit-scrollbar-thumb:hover {
             background: #94a3b8;
         }
-        @media print {
+                        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 8mm 8mm 8mm 8mm;
+            }
+            *, *::before, *::after {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                color-adjust: exact !important;
+                box-sizing: border-box !important;
+            }
             body {
                 background-color: #ffffff !important;
+                color: #0f172a !important;
+                font-size: 9pt !important;
+                line-height: 1.3 !important;
+                margin: 0 !important;
+                padding: 0 !important;
             }
-            .no-print {
+            header, nav, .no-print, #mobile-menu, #lightbox-modal, button {
                 display: none !important;
+            }
+            main {
+                max-width: 100% !important;
+                width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            /* Collapse excessive margins and section gaps */
+            .space-y-12 > :not([hidden]) ~ :not([hidden]),
+            .space-y-16 > :not([hidden]) ~ :not([hidden]),
+            .space-y-8 > :not([hidden]) ~ :not([hidden]) {
+                margin-top: 10px !important;
+                margin-bottom: 0 !important;
+            }
+            .space-y-6 > :not([hidden]) ~ :not([hidden]),
+            .space-y-4 > :not([hidden]) ~ :not([hidden]),
+            .space-y-3 > :not([hidden]) ~ :not([hidden]),
+            .space-y-2 > :not([hidden]) ~ :not([hidden]) {
+                margin-top: 5px !important;
+                margin-bottom: 0 !important;
+            }
+            .gap-8, .gap-6 {
+                gap: 8px !important;
+            }
+            .gap-5, .gap-4, .gap-3.5 {
+                gap: 6px !important;
+            }
+            /* Compact padding on sections & cards */
+            section {
+                margin: 0 0 10px 0 !important;
+                padding: 10px 12px !important;
+                border-radius: 8px !important;
+                border: 1px solid #cbd5e1 !important;
+                box-shadow: none !important;
+                background: #ffffff !important;
+                page-break-inside: auto !important;
+                break-inside: auto !important;
             }
             .card-base {
                 box-shadow: none !important;
+                border: 1px solid #cbd5e1 !important;
+                border-radius: 6px !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+            /* Typography scaling */
+            h1, h2, h3 {
+                page-break-after: avoid !important;
+                break-after: avoid !important;
+            }
+            h1 {
+                font-size: 15pt !important;
+                line-height: 1.15 !important;
+                margin-bottom: 4px !important;
+            }
+            h2 {
+                font-size: 12pt !important;
+                line-height: 1.2 !important;
+                margin-bottom: 4px !important;
+            }
+            h3 {
+                font-size: 10.5pt !important;
+                line-height: 1.2 !important;
+                margin-bottom: 2px !important;
+            }
+            h4 {
+                font-size: 9.5pt !important;
+                margin-bottom: 2px !important;
+            }
+            p {
+                font-size: 8.5pt !important;
+                line-height: 1.25 !important;
+                margin-bottom: 3px !important;
+            }
+            /* Compact Tables */
+            table {
+                width: 100% !important;
+                font-size: 7pt !important;
+                border-collapse: collapse !important;
+            }
+            th, td {
+                padding: 2.5px 4px !important;
                 border: 1px solid #e2e8f0 !important;
-                break-inside: avoid;
+            }
+            tr {
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+            /* Visual Canvas & Charts */
+            canvas {
+                max-height: 140px !important;
+                width: 100% !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+            .h-64, .h-72, .h-80 {
+                height: 140px !important;
+            }
+            /* Images */
+            img {
+                max-height: 140px !important;
+                object-fit: contain !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+            footer {
+                margin-top: 6px !important;
+                padding-top: 4px !important;
+                font-size: 7pt !important;
+                page-break-inside: avoid !important;
             }
         }
     </style>
