@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nutrabytes - D2C E-Commerce Growth & Performance Marketing Case Study</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        emerald: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b'
+                        },
+                        navy: {
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#090d16'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            letter-spacing: -0.02em;
+        }
+        .card-base {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 1px 2px -1px rgba(0, 0, 0, 0.04);
+            border-radius: 1.25rem;
+        }
+        .card-hover:hover {
+            border-color: #cbd5e1;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+            transform: translateY(-2px);
+            transition: all 0.25s ease-in-out;
+        }
+        .gradient-heading {
+            background: linear-gradient(135deg, #059669 0%, #0284c7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        @media print {
+            body {
+                background-color: #ffffff !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .card-base {
+                box-shadow: none !important;
+                border: 1px solid #e2e8f0 !important;
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-emerald-500 selection:text-white">
+
+    <!-- Top Sticky Responsive Navigation -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-4">
+                
+                <!-- Logo & Brand Info -->
+                <div class="flex items-center space-x-3 flex-shrink-0">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-700 flex items-center justify-center shadow-md shadow-emerald-600/20 flex-shrink-0">
+                        <i data-lucide="leaf" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="flex items-center space-x-2">
+                            <span class="font-extrabold text-base sm:text-lg text-slate-900 truncate font-display">Nutrabytes</span>
+                            <span class="hidden sm:inline-flex px-2 py-0.5 text-[11px] font-semibold rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                D2C E-Commerce Case Study
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-500 truncate hidden xs:block">Premium Nutrition & Dietary Supplements E-Commerce Scale</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Smooth Navigation Links -->
+                <nav class="hidden lg:flex items-center space-x-1 text-xs font-semibold text-slate-600">
+                    <a href="#overview" class="px-3 py-2 rounded-lg hover:text-emerald-600 hover:bg-slate-50 transition-colors">Overview</a>
+                    <a href="#funnel-strategy" class="px-3 py-2 rounded-lg hover:text-emerald-600 hover:bg-slate-50 transition-colors">Funnel Architecture</a>
+                    <a href="#google-ads" class="px-3 py-2 rounded-lg hover:text-emerald-600 hover:bg-slate-50 transition-colors">Google Ads Scale</a>
+                    <a href="#meta-funnel" class="px-3 py-2 rounded-lg hover:text-emerald-600 hover:bg-slate-50 transition-colors">Meta TOFU-MOFU-BOFU</a>
+                    <a href="#social-video" class="px-3 py-2 rounded-lg hover:text-emerald-600 hover:bg-slate-50 transition-colors">YouTube & Social</a>
+                    <a href="#takeaways" class="px-3 py-2 rounded-lg hover:text-emerald-600 hover:bg-slate-50 transition-colors">Strategic Takeaways</a>
+                </nav>
+
+                <!-- Actions: Visit Site & Print -->
+                <div class="flex items-center space-x-2.5 flex-shrink-0 no-print">
+                    <a href="https://nutrabytes.com/" target="_blank" class="inline-flex items-center space-x-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700 transition-all">
+                        <i data-lucide="external-link" class="w-3.5 h-3.5 text-slate-500"></i>
+                        <span class="hidden sm:inline">Visit Store</span>
+                        <span class="sm:hidden">Site</span>
+                    </a>
+                    <button onclick="window.print()" class="inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-500 hover:to-teal-600 text-xs font-semibold text-white shadow-sm shadow-emerald-600/30 transition-all">
+                        <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                        <span>Export / Print</span>
+                    </button>
+                    <!-- Mobile Hamburger Toggle -->
+                    <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- Mobile Navigation Drawer -->
+            <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 py-3 space-y-1 text-sm font-medium text-slate-700">
+                <a href="#overview" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Overview</a>
+                <a href="#funnel-strategy" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Full-Funnel Architecture</a>
+                <a href="#google-ads" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Google Ads & Shopping</a>
+                <a href="#meta-funnel" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Meta Ads (TOFU/MOFU/BOFU)</a>
+                <a href="#social-video" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-slate-100">YouTube & Omnichannel Social</a>
+                <a href="#takeaways" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Strategic Takeaways</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Stream -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-12 sm:space-y-16">
+
+        <!-- 1. HERO & EXECUTIVE OVERVIEW -->
+        <section id="overview" class="card-base p-6 sm:p-10 lg:p-12 relative overflow-hidden bg-gradient-to-br from-white via-emerald-50/40 to-teal-50/30 border-slate-200">
+            <div class="relative z-10 space-y-8">
+                
+                <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-emerald-100/80 border border-emerald-200 text-emerald-800 text-xs font-semibold">
+                    <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
+                    <span>D2C Health & Wellness E-Commerce Growth Portfolio</span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+                    <div class="lg:col-span-2 space-y-4">
+                        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
+                            Scaling D2C Supplement Sales with <span class="gradient-heading">High-Conversion E-Commerce</span>
+                        </h1>
+                        <p class="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
+                            Nutrabytes (<a href="https://nutrabytes.com/" target="_blank" class="text-emerald-600 font-semibold hover:underline">nutrabytes.com</a>) is a premium UK-based nutritional supplements brand known for Hydrolysed Marine Collagen, Biotin, Pure Collagen Peptides, and Immunity formulas. We built a full-funnel e-commerce growth system combining <strong>Google Shopping & High-ROAS Search, Meta TOFU-MOFU-BOFU audience funnels, viral YouTube short-form video engagement, and multi-channel retargeting</strong> that drove consistent weekly sales with conversion rates exceeding <strong>54%</strong> at an industry-leading CPA of <strong>£1.05 – £2.81 per sale</strong>.
+                        </p>
+
+                        <!-- Client Tags -->
+                        <div class="flex flex-wrap gap-2.5 pt-2">
+                            <span class="inline-flex items-center px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-700 shadow-xs">
+                                <i data-lucide="tag" class="w-3.5 h-3.5 text-emerald-600 mr-1.5"></i> D2C Health, Nutrition & Collagen
+                            </span>
+                            <span class="inline-flex items-center px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-700 shadow-xs">
+                                <i data-lucide="shopping-cart" class="w-3.5 h-3.5 text-sky-600 mr-1.5"></i> Model: Shopify Direct Sales & Subscriptions
+                            </span>
+                            <span class="inline-flex items-center px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-700 shadow-xs">
+                                <i data-lucide="globe" class="w-3.5 h-3.5 text-amber-600 mr-1.5"></i> Market: UK, Europe & Global D2C Shipping
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Client Objective Callout Box -->
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm space-y-3.5">
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center">
+                            <i data-lucide="sparkles" class="w-4 h-4 text-emerald-600 mr-1.5"></i> Strategic Growth Goals
+                        </h3>
+                        <ul class="space-y-2.5 text-xs text-slate-600">
+                            <li class="flex items-start">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 mr-2 flex-shrink-0 mt-0.5"></i>
+                                <span><strong>High-Converting Search:</strong> Target high-intent collagen & wellness search queries with ultra-low CPA.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 mr-2 flex-shrink-0 mt-0.5"></i>
+                                <span><strong>Full-Funnel Meta:</strong> Build structured TOFU (awareness) $ightarrow$ MOFU (clicks) $ightarrow$ BOFU (retargeting purchase) flows.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 mr-2 flex-shrink-0 mt-0.5"></i>
+                                <span><strong>Video Storytelling:</strong> Scale YouTube Shorts & Meta Reels to generate viral organic views and trust.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 mr-2 flex-shrink-0 mt-0.5"></i>
+                                <span><strong>ACOS & Margin Protection:</strong> Keep ad costs under strict ACOS targets to maintain healthy D2C margins.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 6 Core KPI Hero Cards -->
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3.5 sm:gap-4 pt-6 border-t border-slate-200">
+                    
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200 text-center shadow-xs card-hover">
+                        <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">Peak Conversion %</span>
+                        <div class="text-2xl sm:text-3xl font-extrabold text-emerald-600 font-display mt-0.5">54.3%</div>
+                        <span class="text-[11px] text-emerald-700 font-semibold flex items-center justify-center mt-1">
+                            <i data-lucide="zap" class="w-3 h-3 mr-1"></i> High Buyer Intent
+                        </span>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200 text-center shadow-xs card-hover">
+                        <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">Lowest Cost / Sale</span>
+                        <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display mt-0.5">£1.05</div>
+                        <span class="text-[11px] text-slate-500 font-medium mt-1 block">Avg: £1.30 – £2.81</span>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200 text-center shadow-xs card-hover">
+                        <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">Weekly Scale Peak</span>
+                        <div class="text-2xl sm:text-3xl font-extrabold text-sky-600 font-display mt-0.5">119 Items</div>
+                        <span class="text-[11px] text-sky-700 font-medium mt-1 block">Scaled from 25/week</span>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200 text-center shadow-xs card-hover">
+                        <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">Meta TOFU Reach</span>
+                        <div class="text-2xl sm:text-3xl font-extrabold text-indigo-600 font-display mt-0.5">147K+</div>
+                        <span class="text-[11px] text-indigo-700 font-medium mt-1 block">Weekly Brand Reach</span>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200 text-center shadow-xs card-hover">
+                        <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">Facebook Peak Reach</span>
+                        <div class="text-2xl sm:text-3xl font-extrabold text-purple-600 font-display mt-0.5">163.9K</div>
+                        <span class="text-[11px] text-purple-700 font-medium mt-1 block">291K Impressions</span>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200 text-center shadow-xs card-hover">
+                        <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">YouTube Viewers</span>
+                        <div class="text-2xl sm:text-3xl font-extrabold text-amber-600 font-display mt-0.5">16.8K+</div>
+                        <span class="text-[11px] text-amber-700 font-medium mt-1 block">Weekly Unique Viewers</span>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 2. FULL-FUNNEL E-COMMERCE STRATEGY -->
+        <section id="funnel-strategy" class="card-base p-6 sm:p-10 space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+                <div>
+                    <div class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-xs font-bold mb-1.5 border border-emerald-100">
+                        <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+                        <span>D2C E-Commerce Growth Framework</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">TOFU $ightarrow$ MOFU $ightarrow$ BOFU E-Commerce Architecture</h2>
+                </div>
+            </div>
+
+            <!-- 3 Funnel Stages Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- TOFU -->
+                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3 card-hover">
+                    <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold">
+                        <i data-lucide="eye" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-600 block">Top of Funnel (TOFU)</span>
+                        <h3 class="text-base font-bold text-slate-900">Brand Awareness & Video Discovery</h3>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Broad demographic targeting across UK wellness, anti-aging, beauty, and fitness audiences utilizing video shorts, health benefits of marine collagen, and social proof.
+                    </p>
+                    <div class="pt-2 border-t border-slate-200/80 text-[11px] text-slate-600 font-medium space-y-1">
+                        <div class="flex justify-between"><span>Weekly Reach:</span> <strong class="text-slate-900">147,411</strong></div>
+                        <div class="flex justify-between"><span>Impressions:</span> <strong class="text-slate-900">172,929</strong></div>
+                        <div class="flex justify-between"><span>Cost per 1k Reach:</span> <strong class="text-emerald-600">£0.53 – £0.90</strong></div>
+                    </div>
+                </div>
+
+                <!-- MOFU -->
+                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3 card-hover">
+                    <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center font-bold">
+                        <i data-lucide="mouse-pointer" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-sky-600 block">Middle of Funnel (MOFU)</span>
+                        <h3 class="text-base font-bold text-slate-900">Product Consideration & Traffic</h3>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Educational carousel ads, comparison charts (Marine Collagen vs Bovine), customer testimonials, and influencer reviews driving high-intent traffic directly to product pages.
+                    </p>
+                    <div class="pt-2 border-t border-slate-200/80 text-[11px] text-slate-600 font-medium space-y-1">
+                        <div class="flex justify-between"><span>Traffic Clicks / Wk:</span> <strong class="text-slate-900">1,525</strong></div>
+                        <div class="flex justify-between"><span>CTR Rate:</span> <strong class="text-emerald-600">Up to 5.62%</strong></div>
+                        <div class="flex justify-between"><span>Avg. Cost / Click:</span> <strong class="text-emerald-600">£0.08 – £0.13</strong></div>
+                    </div>
+                </div>
+
+                <!-- BOFU -->
+                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3 card-hover">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">
+                        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-600 block">Bottom of Funnel (BOFU)</span>
+                        <h3 class="text-base font-bold text-slate-900">Dynamic Retargeting & Purchase</h3>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Catalog sales retargeting abandoned cart visitors, past buyers for refills/subscriptions, and discount incentive campaigns converting high-intent traffic into instant sales.
+                    </p>
+                    <div class="pt-2 border-t border-slate-200/80 text-[11px] text-slate-600 font-medium space-y-1">
+                        <div class="flex justify-between"><span>BOFU Conversion Rate:</span> <strong class="text-emerald-600">10.7% – 12.3%</strong></div>
+                        <div class="flex justify-between"><span>Cost / Conversion:</span> <strong class="text-emerald-600">£7.22 – £10.95</strong></div>
+                        <div class="flex justify-between"><span>ROAS Factor:</span> <strong class="text-slate-900">High Repeat LTV</strong></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. GOOGLE ADS SCALE & E-COMMERCE PERFORMANCE -->
+        <section id="google-ads" class="card-base p-6 sm:p-10 space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+                <div>
+                    <div class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-xs font-bold mb-1.5 border border-emerald-100">
+                        <i data-lucide="shopping-cart" class="w-3.5 h-3.5"></i>
+                        <span>High-Efficiency E-Commerce Shopping & Search</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Google Ads Weekly Sales Velocity & Low-CPA Economics</h2>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="bg-slate-50/70 p-5 rounded-2xl border border-slate-200">
+                    <h4 class="text-sm font-bold text-slate-800 mb-4 flex items-center">
+                        <i data-lucide="bar-chart-2" class="w-4 h-4 text-emerald-600 mr-2"></i> Weekly Items Sold & Cost Per Sale (£)
+                    </h4>
+                    <div class="h-64 w-full">
+                        <canvas id="googleSalesChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="bg-slate-50/70 p-5 rounded-2xl border border-slate-200">
+                    <h4 class="text-sm font-bold text-slate-800 mb-4 flex items-center">
+                        <i data-lucide="trending-up" class="w-4 h-4 text-sky-600 mr-2"></i> Weekly Conversion Rate % (21% to 54.3%)
+                    </h4>
+                    <div class="h-64 w-full">
+                        <canvas id="conversionRateChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Google Ads Weekly Detailed Performance Table -->
+            <div class="space-y-3">
+                <h4 class="text-sm font-bold text-slate-800 flex items-center">
+                    <i data-lucide="table" class="w-4 h-4 text-emerald-600 mr-2"></i> Audited Weekly Campaign Tracking Matrix
+                </h4>
+                <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                    <table class="w-full text-xs text-left text-slate-700">
+                        <thead class="text-[11px] uppercase bg-slate-100 text-slate-600 border-b border-slate-200">
+                            <tr>
+                                <th class="px-4 py-3 font-bold">Campaign Week</th>
+                                <th class="px-4 py-3 font-bold">Impressions</th>
+                                <th class="px-4 py-3 font-bold">Clicks</th>
+                                <th class="px-4 py-3 font-bold">Items Sold</th>
+                                <th class="px-4 py-3 font-bold">Conversion Rate (%)</th>
+                                <th class="px-4 py-3 font-bold">Total Cost (£)</th>
+                                <th class="px-4 py-3 font-bold">Cost / Sale (£)</th>
+                                <th class="px-4 py-3 font-bold">Performance Status</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 bg-white">
+                            <tr class="hover:bg-slate-50/80">
+                                <td class="px-4 py-2.5 font-semibold text-slate-900">26 July - 1 Aug</td>
+                                <td class="px-4 py-2.5">11,026</td>
+                                <td class="px-4 py-2.5">104</td>
+                                <td class="px-4 py-2.5 font-bold text-emerald-600">25.84</td>
+                                <td class="px-4 py-2.5 font-semibold text-slate-900">24.8%</td>
+                                <td class="px-4 py-2.5">£62.23</td>
+                                <td class="px-4 py-2.5 font-bold text-emerald-600">£2.41</td>
+                                <td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-100 text-emerald-800">Initial Scale</span></td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/80">
+                                <td class="px-4 py-2.5 font-semibold text-slate-900">2 Aug - 8 Aug</td>
+                                <td class="px-4 py-2.5">21,835</td>
+                                <td class="px-4 py-2.5">169</td>
+                                <td class="px-4 py-2.5 font-bold text-emerald-600">54.00</td>
+                                <td class="px-4 py-2.5 font-semibold text-slate-900">32.0%</td>
+                                <td class="px-4 py-2.5">£115.31</td>
+                                <td class="px-4 py-2.5 font-bold text-emerald-600">£2.14</td>
+                                <td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-100 text-emerald-800">Doubled Volume</span></td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/80">
+                                <td class="px-4 py-2.5 font-semibold text-slate-900">9 Aug - 15 Aug</td>
+                                <td class="px-4 py-2.5">16,212</td>
+                                <td class="px-4 py-2.5">151</td>
+                                <td class="px-4 py-2.5 font-bold text-emerald-600">42.55</td>
+                                <td class="px-4 py-2.5 font-semibold text-slate-900">28.2%</td>
+                                <td class="px-4 py-2.5">£97.67</td>
+                                <td class="px-4 py-2.5 font-bold text-emerald-600">£2.30</td>
+                                <td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-100 text-emerald-800">High Margin</span></td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/80">
+                                <td class="px-4 py-2.5 font-semibold text-slate-900">16 Aug - 22 Aug</td>
+                                <td class="px-4 py-2.5">3,638</td>
+                                <td class="px-4 py-2.5">75</td>
+                                <td class="px-4 py-2.5 font-bold text-emerald-600">37.98</td>
+                                <td class="px-4 py-2.5 font-bold text-emerald-700">50.6%</td>
+                                <td class="px-4 py-2.5">£50.95</td>
+                                <td class="px-4 py-2.5 font-extrabold text-emerald-600">£1.34</td>
+                                <td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-100 text-emerald-800">Ultra Low CPA</span></td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/80">
+                                <td class="px-4 py-2.5 font-semibold text-slate-900">23 Aug - 29 Aug</td>
+                                <td class="px-4 py-2.5">3,272</td>
+                                <td class="px-4 py-2.5">88</td>
+                                <td class="px-4 py-2.5 font-bold text-emerald-600">37.00</td>
+                                <td class="px-4 py-2.5 font-semibold text-slate-900">42.0%</td>
+                                <td class="px-4 py-2.5">£38.87</td>
+                                <td class="px-4 py-2.5 font-extrabold text-emerald-600">£1.05</td>
+                                <td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-200 text-emerald-900">Lowest CPA (£1.05)</span></td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/80">
+                                <td class="px-4 py-2.5 font-semibold text-slate-900">6 Sept - 12 Sept</td>
+                                <td class="px-4 py-2.5">16,011</td>
+                                <td class="px-4 py-2.5">161</td>
+                                <td class="px-4 py-2.5 font-bold text-emerald-600">87.41</td>
+                                <td class="px-4 py-2.5 font-extrabold text-emerald-700">54.3%</td>
+                                <td class="px-4 py-2.5">£127.31</td>
+                                <td class="px-4 py-2.5 font-bold text-emerald-600">£1.46</td>
+                                <td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-200 text-emerald-900">Peak Conv Rate (54.3%)</span></td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/80">
+                                <td class="px-4 py-2.5 font-semibold text-slate-900">20 Sept - 26 Sept</td>
+                                <td class="px-4 py-2.5">16,700</td>
+                                <td class="px-4 py-2.5">191</td>
+                                <td class="px-4 py-2.5 font-bold text-emerald-600">72.49</td>
+                                <td class="px-4 py-2.5 font-semibold text-slate-900">38.0%</td>
+                                <td class="px-4 py-2.5">£153.00</td>
+                                <td class="px-4 py-2.5 font-bold text-emerald-600">£1.90</td>
+                                <td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-100 text-emerald-800">Consistent Scale</span></td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/80">
+                                <td class="px-4 py-2.5 font-semibold text-slate-900">11 Oct - 17 Oct</td>
+                                <td class="px-4 py-2.5">9,210</td>
+                                <td class="px-4 py-2.5">261</td>
+                                <td class="px-4 py-2.5 font-bold text-emerald-600">77.00</td>
+                                <td class="px-4 py-2.5 font-semibold text-slate-900">29.5%</td>
+                                <td class="px-4 py-2.5">£111.00</td>
+                                <td class="px-4 py-2.5 font-bold text-emerald-600">£1.44</td>
+                                <td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-100 text-emerald-800">High Volume</span></td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/80">
+                                <td class="px-4 py-2.5 font-semibold text-slate-900">18 Oct - 24 Oct</td>
+                                <td class="px-4 py-2.5">12,682</td>
+                                <td class="px-4 py-2.5">267</td>
+                                <td class="px-4 py-2.5 font-extrabold text-emerald-600">119.00</td>
+                                <td class="px-4 py-2.5 font-bold text-emerald-700">44.6%</td>
+                                <td class="px-4 py-2.5">£154.00</td>
+                                <td class="px-4 py-2.5 font-bold text-emerald-600">£1.30</td>
+                                <td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded text-[10px] font-extrabold bg-emerald-200 text-emerald-900">Peak Sales (119 Items)</span></td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/80">
+                                <td class="px-4 py-2.5 font-semibold text-slate-900">25 Oct - 31 Oct</td>
+                                <td class="px-4 py-2.5">33,114</td>
+                                <td class="px-4 py-2.5">391</td>
+                                <td class="px-4 py-2.5 font-bold text-emerald-600">107.00</td>
+                                <td class="px-4 py-2.5 font-semibold text-slate-900">27.4%</td>
+                                <td class="px-4 py-2.5">£293.00</td>
+                                <td class="px-4 py-2.5 font-bold text-emerald-600">£2.74</td>
+                                <td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-sky-100 text-sky-800">100+ Orders/Week</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. META TOFU-MOFU-BOFU PERFORMANCE -->
+        <section id="meta-funnel" class="card-base p-6 sm:p-10 space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+                <div>
+                    <div class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-xs font-bold mb-1.5 border border-indigo-100">
+                        <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+                        <span>Meta Paid Advertising Full-Funnel Breakdown</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Meta Full-Funnel Audience Scaling</h2>
+                </div>
+            </div>
+
+            <!-- Meta Funnel Breakdown Table -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- MOFU Traffic Scaling -->
+                <div class="space-y-3">
+                    <h4 class="text-sm font-bold text-slate-800 flex items-center">
+                        <i data-lucide="mouse-pointer-click" class="w-4 h-4 text-sky-600 mr-2"></i> Middle of Funnel (MOFU) Traffic Acquisition
+                    </h4>
+                    <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                        <table class="w-full text-xs text-left text-slate-700">
+                            <thead class="text-[10px] uppercase bg-slate-100 text-slate-600 border-b border-slate-200">
+                                <tr>
+                                    <th class="px-3 py-2.5 font-bold">Week</th>
+                                    <th class="px-3 py-2.5 font-bold">Reach</th>
+                                    <th class="px-3 py-2.5 font-bold">Clicks</th>
+                                    <th class="px-3 py-2.5 font-bold">CTR (%)</th>
+                                    <th class="px-3 py-2.5 font-bold">Cost / Click</th>
+                                    <th class="px-3 py-2.5 font-bold">Spend</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 bg-white">
+                                <tr>
+                                    <td class="px-3 py-2 font-medium text-slate-900">18 - 24 July</td>
+                                    <td class="px-3 py-2">14,008</td>
+                                    <td class="px-3 py-2 font-bold text-sky-600">611</td>
+                                    <td class="px-3 py-2">3.01%</td>
+                                    <td class="px-3 py-2 font-semibold text-emerald-600">£0.13</td>
+                                    <td class="px-3 py-2">£83.42</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-3 py-2 font-medium text-slate-900">25 - 31 July</td>
+                                    <td class="px-3 py-2">18,272</td>
+                                    <td class="px-3 py-2 font-bold text-sky-600">1,525</td>
+                                    <td class="px-3 py-2 font-bold text-emerald-600">5.62%</td>
+                                    <td class="px-3 py-2 font-semibold text-emerald-600">£0.08</td>
+                                    <td class="px-3 py-2">£121.82</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-3 py-2 font-medium text-slate-900">1 - 7 Aug</td>
+                                    <td class="px-3 py-2 font-bold text-indigo-600">50,855</td>
+                                    <td class="px-3 py-2 font-bold text-sky-600">931</td>
+                                    <td class="px-3 py-2">1.79%</td>
+                                    <td class="px-3 py-2 font-semibold text-emerald-600">£0.12</td>
+                                    <td class="px-3 py-2">£122.56</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-3 py-2 font-medium text-slate-900">8 - 14 Aug</td>
+                                    <td class="px-3 py-2">24,578</td>
+                                    <td class="px-3 py-2 font-bold text-sky-600">900</td>
+                                    <td class="px-3 py-2">3.67%</td>
+                                    <td class="px-3 py-2 font-semibold text-emerald-600">£0.09</td>
+                                    <td class="px-3 py-2">£102.49</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-3 py-2 font-medium text-slate-900">15 - 21 Aug</td>
+                                    <td class="px-3 py-2">24,776</td>
+                                    <td class="px-3 py-2 font-bold text-sky-600">909</td>
+                                    <td class="px-3 py-2">3.92%</td>
+                                    <td class="px-3 py-2 font-semibold text-emerald-600">£0.08</td>
+                                    <td class="px-3 py-2">£104.55</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- BOFU Purchase Conversions -->
+                <div class="space-y-3">
+                    <h4 class="text-sm font-bold text-slate-800 flex items-center">
+                        <i data-lucide="check-circle" class="w-4 h-4 text-emerald-600 mr-2"></i> Bottom of Funnel (BOFU) Direct Sales Retargeting
+                    </h4>
+                    <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                        <table class="w-full text-xs text-left text-slate-700">
+                            <thead class="text-[10px] uppercase bg-slate-100 text-slate-600 border-b border-slate-200">
+                                <tr>
+                                    <th class="px-3 py-2.5 font-bold">Week</th>
+                                    <th class="px-3 py-2.5 font-bold">Link Clicks</th>
+                                    <th class="px-3 py-2.5 font-bold">Orders / Sales</th>
+                                    <th class="px-3 py-2.5 font-bold">Conv. Rate</th>
+                                    <th class="px-3 py-2.5 font-bold">Cost / Sale</th>
+                                    <th class="px-3 py-2.5 font-bold">Revenue</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 bg-white">
+                                <tr>
+                                    <td class="px-3 py-2 font-medium text-slate-900">25 - 31 July</td>
+                                    <td class="px-3 py-2">81</td>
+                                    <td class="px-3 py-2 font-bold text-emerald-600">10 Orders</td>
+                                    <td class="px-3 py-2 font-bold text-emerald-700">12.3%</td>
+                                    <td class="px-3 py-2 font-semibold text-emerald-600">£7.22</td>
+                                    <td class="px-3 py-2">£250.00</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-3 py-2 font-medium text-slate-900">1 - 7 Aug</td>
+                                    <td class="px-3 py-2">112</td>
+                                    <td class="px-3 py-2 font-bold text-emerald-600">12 Orders</td>
+                                    <td class="px-3 py-2 font-bold text-emerald-700">10.7%</td>
+                                    <td class="px-3 py-2 font-semibold text-emerald-600">£10.95</td>
+                                    <td class="px-3 py-2">£453.69</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-3 py-2 font-medium text-slate-900">8 - 14 Aug</td>
+                                    <td class="px-3 py-2">242</td>
+                                    <td class="px-3 py-2 font-bold text-emerald-600">11 Orders</td>
+                                    <td class="px-3 py-2">4.5%</td>
+                                    <td class="px-3 py-2 font-semibold">£12.64</td>
+                                    <td class="px-3 py-2">£339.59</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-3 py-2 font-medium text-slate-900">15 - 21 Aug</td>
+                                    <td class="px-3 py-2">198</td>
+                                    <td class="px-3 py-2 font-bold text-emerald-600">10 Orders</td>
+                                    <td class="px-3 py-2">4.1%</td>
+                                    <td class="px-3 py-2 font-semibold">£13.92</td>
+                                    <td class="px-3 py-2">£329.66</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-3 py-2 font-medium text-slate-900">Nov Scaling</td>
+                                    <td class="px-3 py-2">495</td>
+                                    <td class="px-3 py-2 font-bold text-emerald-600">48 Orders</td>
+                                    <td class="px-3 py-2 font-bold text-emerald-700">9.7%</td>
+                                    <td class="px-3 py-2 font-extrabold text-emerald-600">£2.56</td>
+                                    <td class="px-3 py-2">£1,240.00</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. OMNICHANNEL SOCIAL & VIDEO REACH -->
+        <section id="social-video" class="card-base p-6 sm:p-10 space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+                <div>
+                    <div class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-md bg-purple-50 text-purple-700 text-xs font-bold mb-1.5 border border-purple-100">
+                        <i data-lucide="video" class="w-3.5 h-3.5"></i>
+                        <span>YouTube, Meta & Snapchat Multi-Channel Brand Power</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Organic Video & Multi-Platform Audience Growth</h2>
+                </div>
+            </div>
+
+            <!-- 4 Social Platform Highlights -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center">
+                    <span class="text-xs text-slate-500 font-medium">YouTube Unique Viewers</span>
+                    <div class="text-2xl font-extrabold text-red-600 font-display mt-0.5">16.8K</div>
+                    <span class="text-[11px] text-slate-500">Weekly Unique Reach</span>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center">
+                    <span class="text-xs text-slate-500 font-medium">Facebook Peak Reach</span>
+                    <div class="text-2xl font-extrabold text-blue-600 font-display mt-0.5">163.9K</div>
+                    <span class="text-[11px] text-blue-700 font-semibold">291K Impressions</span>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center">
+                    <span class="text-xs text-slate-500 font-medium">Snapchat Monthly Views</span>
+                    <div class="text-2xl font-extrabold text-amber-500 font-display mt-0.5">14.3K</div>
+                    <span class="text-[11px] text-amber-700 font-semibold">12.2K Unique Viewers</span>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center">
+                    <span class="text-xs text-slate-500 font-medium">Post Engagements</span>
+                    <div class="text-2xl font-extrabold text-emerald-600 font-display mt-0.5">13.4K</div>
+                    <span class="text-[11px] text-emerald-700 font-semibold">Peak Engagement Week</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. STRATEGIC TAKEAWAYS -->
+        <section id="takeaways" class="card-base p-8 sm:p-10 bg-gradient-to-r from-slate-900 via-teal-950 to-slate-900 text-white space-y-6">
+            <div class="flex items-center space-x-3">
+                <div class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center text-emerald-400 border border-white/10">
+                    <i data-lucide="award" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h3 class="text-xl sm:text-2xl font-bold font-display">Executive Summary & D2C Takeaways</h3>
+                    <p class="text-xs text-slate-300">How Nutrabytes scaled weekly e-commerce sales with unmatched efficiency</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 text-xs">
+                <div class="p-4 rounded-xl bg-white/5 border border-white/10 space-y-2">
+                    <span class="font-bold text-emerald-400 text-sm block">1. Unprecedented CPA Efficiency</span>
+                    <p class="text-slate-300 leading-relaxed">
+                        Through granular keyword targeting and dedicated landing page CRO, Google Ads generated sales at <strong>£1.05 – £2.81 per item sold</strong>, far below industry standards.
+                    </p>
+                </div>
+                <div class="p-4 rounded-xl bg-white/5 border border-white/10 space-y-2">
+                    <span class="font-bold text-sky-400 text-sm block">2. Structured TOFU-BOFU Flywheel</span>
+                    <p class="text-slate-300 leading-relaxed">
+                        TOFU awareness fed 147K+ weekly viewers into a low-cost MOFU consideration pool (£0.08 CPC) and converted BOFU retargeting at <strong>10.7% – 12.3% purchase rates</strong>.
+                    </p>
+                </div>
+                <div class="p-4 rounded-xl bg-white/5 border border-white/10 space-y-2">
+                    <span class="font-bold text-amber-400 text-sm block">3. Short-Form Video Dominance</span>
+                    <p class="text-slate-300 leading-relaxed">
+                        YouTube Shorts and Meta Reels drove 16.8K unique weekly viewers, building massive organic brand equity and trust in the premium supplement sector.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Clean Footer -->
+    <footer class="mt-12 border-t border-slate-200 bg-white py-8 text-center text-xs text-slate-500 space-y-1.5">
+        <p class="font-semibold text-slate-700">Nutrabytes Ltd &bull; Confidential D2C E-Commerce Case Study</p>
+        <p class="text-slate-400">&copy; 2026 Performance Marketing & Digital Growth Portfolio. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Scripts for Charts and Responsive Navigation -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Setup Chart.js Charts for Light Theme
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // Chart 1: Google Sales & Cost/Sale Line Chart
+            const ctx1 = document.getElementById('googleSalesChart').getContext('2d');
+            new Chart(ctx1, {
+                type: 'bar',
+                data: {
+                    labels: ['26 Jul', '2 Aug', '9 Aug', '16 Aug', '23 Aug', '6 Sep', '20 Sep', '11 Oct', '18 Oct', '25 Oct'],
+                    datasets: [
+                        {
+                            label: 'Items Sold',
+                            data: [25.8, 54.0, 42.5, 38.0, 37.0, 87.4, 72.5, 77.0, 119.0, 107.0],
+                            backgroundColor: '#059669',
+                            borderRadius: 6,
+                            yAxisID: 'y'
+                        },
+                        {
+                            type: 'line',
+                            label: 'Cost Per Sale (£)',
+                            data: [2.41, 2.14, 2.30, 1.34, 1.05, 1.46, 1.90, 1.44, 1.30, 2.74],
+                            borderColor: '#0284c7',
+                            borderWidth: 2,
+                            tension: 0.3,
+                            yAxisID: 'y1',
+                            pointRadius: 4,
+                            pointBackgroundColor: '#0284c7'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: { mode: 'index', intersect: false },
+                    plugins: {
+                        legend: { labels: { color: '#475569', font: { size: 11, weight: '600' } } }
+                    },
+                    scales: {
+                        x: { grid: { color: '#f1f5f9' }, ticks: { color: '#64748b', font: { size: 10 } } },
+                        y: {
+                            type: 'linear',
+                            display: true,
+                            position: 'left',
+                            title: { display: true, text: 'Items Sold', color: '#059669', font: { size: 10, weight: 'bold' } },
+                            grid: { color: '#f1f5f9' },
+                            ticks: { color: '#64748b', font: { size: 10 } }
+                        },
+                        y1: {
+                            type: 'linear',
+                            display: true,
+                            position: 'right',
+                            title: { display: true, text: 'Cost / Sale (£)', color: '#0284c7', font: { size: 10, weight: 'bold' } },
+                            grid: { drawOnChartArea: false },
+                            ticks: { color: '#64748b', font: { size: 10 } }
+                        }
+                    }
+                }
+            });
+
+            // Chart 2: Conversion Rate Progression Line Chart
+            const ctx2 = document.getElementById('conversionRateChart').getContext('2d');
+            new Chart(ctx2, {
+                type: 'line',
+                data: {
+                    labels: ['26 Jul', '2 Aug', '9 Aug', '16 Aug', '23 Aug', '6 Sep', '20 Sep', '11 Oct', '18 Oct', '25 Oct'],
+                    datasets: [
+                        {
+                            label: 'Conversion Rate %',
+                            data: [24.8, 32.0, 28.2, 50.6, 42.0, 54.3, 38.0, 29.5, 44.6, 27.4],
+                            borderColor: '#0284c7',
+                            backgroundColor: 'rgba(2, 132, 199, 0.1)',
+                            fill: true,
+                            tension: 0.3,
+                            pointRadius: 4,
+                            pointBackgroundColor: '#0284c7'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { labels: { color: '#475569', font: { size: 11, weight: '600' } } }
+                    },
+                    scales: {
+                        x: { grid: { color: '#f1f5f9' }, ticks: { color: '#64748b', font: { size: 10 } } },
+                        y: {
+                            grid: { color: '#f1f5f9' },
+                            ticks: { color: '#64748b', font: { size: 10 } },
+                            title: { display: true, text: 'Conv. Rate %', color: '#0284c7', font: { size: 10, weight: 'bold' } }
+                        }
+                    }
+                }
+            });
+
+        });
+    </script>
+</body>
+</html>
