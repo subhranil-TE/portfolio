@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moovalot - On-Demand Rental App & Performance Marketing Case Study</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#fff7ed',
+                            100: '#ffedd5',
+                            500: '#f97316',
+                            600: '#ea580c',
+                            700: '#c2410c',
+                            800: '#9a3412',
+                            900: '#7c2d12'
+                        },
+                        amber: {
+                            500: '#f59e0b',
+                            600: '#d97706'
+                        },
+                        navy: {
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#090d16'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            letter-spacing: -0.02em;
+        }
+        .card-base {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 1px 2px -1px rgba(0, 0, 0, 0.04);
+            border-radius: 1.25rem;
+        }
+        .card-hover:hover {
+            border-color: #cbd5e1;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+            transform: translateY(-2px);
+            transition: all 0.25s ease-in-out;
+        }
+        .gradient-heading {
+            background: linear-gradient(135deg, #ea580c 0%, #d97706 50%, #0284c7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 8mm 8mm 8mm 8mm;
+            }
+            *, *::before, *::after {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                color-adjust: exact !important;
+                box-sizing: border-box !important;
+            }
+            body {
+                background-color: #ffffff !important;
+                color: #0f172a !important;
+                font-size: 9pt !important;
+                line-height: 1.3 !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            header, nav, .no-print, #mobile-menu, #lightbox-modal, button {
+                display: none !important;
+            }
+            main {
+                max-width: 100% !important;
+                width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            .space-y-12 > :not([hidden]) ~ :not([hidden]),
+            .space-y-16 > :not([hidden]) ~ :not([hidden]),
+            .space-y-8 > :not([hidden]) ~ :not([hidden]) {
+                margin-top: 10px !important;
+                margin-bottom: 0 !important;
+            }
+            .space-y-6 > :not([hidden]) ~ :not([hidden]),
+            .space-y-4 > :not([hidden]) ~ :not([hidden]),
+            .space-y-3 > :not([hidden]) ~ :not([hidden]),
+            .space-y-2 > :not([hidden]) ~ :not([hidden]) {
+                margin-top: 5px !important;
+                margin-bottom: 0 !important;
+            }
+            .gap-8, .gap-6 {
+                gap: 8px !important;
+            }
+            .gap-5, .gap-4, .gap-3.5 {
+                gap: 6px !important;
+            }
+            section {
+                margin: 0 0 10px 0 !important;
+                padding: 10px 12px !important;
+                border-radius: 8px !important;
+                border: 1px solid #cbd5e1 !important;
+                box-shadow: none !important;
+                background: #ffffff !important;
+                page-break-inside: auto !important;
+                break-inside: auto !important;
+            }
+            .card-base {
+                box-shadow: none !important;
+                border: 1px solid #cbd5e1 !important;
+                border-radius: 6px !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+            h1, h2, h3 {
+                page-break-after: avoid !important;
+                break-after: avoid !important;
+            }
+            h1 {
+                font-size: 15pt !important;
+                line-height: 1.15 !important;
+                margin-bottom: 4px !important;
+            }
+            h2 {
+                font-size: 12pt !important;
+                line-height: 1.2 !important;
+                margin-bottom: 4px !important;
+            }
+            h3 {
+                font-size: 10.5pt !important;
+                line-height: 1.2 !important;
+                margin-bottom: 2px !important;
+            }
+            h4 {
+                font-size: 9.5pt !important;
+                margin-bottom: 2px !important;
+            }
+            p {
+                font-size: 8.5pt !important;
+                line-height: 1.25 !important;
+                margin-bottom: 3px !important;
+            }
+            table {
+                width: 100% !important;
+                font-size: 7pt !important;
+                border-collapse: collapse !important;
+            }
+            th, td {
+                padding: 2.5px 4px !important;
+                border: 1px solid #e2e8f0 !important;
+            }
+            tr {
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+            canvas {
+                max-height: 140px !important;
+                width: 100% !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+            .h-64, .h-72, .h-80 {
+                height: 140px !important;
+            }
+            img {
+                max-height: 140px !important;
+                object-fit: contain !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+            footer {
+                margin-top: 6px !important;
+                padding-top: 4px !important;
+                font-size: 7pt !important;
+                page-break-inside: avoid !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-orange-500 selection:text-white">
+
+    <!-- Top Sticky Responsive Navigation -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-4">
+                
+                <!-- Logo & Brand Info -->
+                <div class="flex items-center space-x-3 flex-shrink-0">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-tr from-orange-600 via-amber-600 to-sky-600 flex items-center justify-center shadow-md shadow-orange-600/20 flex-shrink-0">
+                        <i data-lucide="truck" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="flex items-center space-x-2">
+                            <span class="font-extrabold text-base sm:text-lg text-slate-900 truncate font-display">Moovalot</span>
+                            <span class="hidden sm:inline-flex px-2 py-0.5 text-[11px] font-semibold rounded-full bg-orange-50 text-orange-700 border border-orange-200">
+                                Rental App & Lead Gen
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-500 truncate hidden xs:block">On-Demand Automated Utility Trailer Rentals & Mobile App Growth</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Smooth Navigation Links -->
+                <nav class="hidden lg:flex items-center space-x-1 text-xs font-semibold text-slate-600">
+                    <a href="#overview" class="px-3 py-2 rounded-lg hover:text-orange-600 hover:bg-slate-50 transition-colors">Overview</a>
+                    <a href="#service-model" class="px-3 py-2 rounded-lg hover:text-orange-600 hover:bg-slate-50 transition-colors">Scan-Rent-Go</a>
+                    <a href="#google-ads" class="px-3 py-2 rounded-lg hover:text-orange-600 hover:bg-slate-50 transition-colors">Google Ads & App Installs</a>
+                    <a href="#gmb-locations" class="px-3 py-2 rounded-lg hover:text-orange-600 hover:bg-slate-50 transition-colors">Houston Hubs & GMB</a>
+                    <a href="#social-video" class="px-3 py-2 rounded-lg hover:text-orange-600 hover:bg-slate-50 transition-colors">Meta & Video Growth</a>
+                    <a href="#takeaways" class="px-3 py-2 rounded-lg hover:text-orange-600 hover:bg-slate-50 transition-colors">Takeaways</a>
+                </nav>
+
+                <!-- Actions: Visit Site & Print -->
+                <div class="flex items-center space-x-2.5 flex-shrink-0 no-print">
+                    <a href="https://www.moovalot.com/" target="_blank" class="inline-flex items-center space-x-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700 transition-all">
+                        <i data-lucide="external-link" class="w-3.5 h-3.5 text-slate-500"></i>
+                        <span class="hidden sm:inline">Visit Moovalot</span>
+                        <span class="sm:hidden">App</span>
+                    </a>
+                    <button onclick="window.print()" class="inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-500 hover:to-amber-500 text-xs font-semibold text-white shadow-sm shadow-orange-600/30 transition-all">
+                        <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                        <span>Export / Print</span>
+                    </button>
+                    <!-- Mobile Hamburger Toggle -->
+                    <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- Mobile Navigation Drawer -->
+            <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 py-3 space-y-1 text-sm font-medium text-slate-700">
+                <a href="#overview" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Overview</a>
+                <a href="#service-model" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Scan-Rent-Go Service Model</a>
+                <a href="#google-ads" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Google Ads & App Downloads</a>
+                <a href="#gmb-locations" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Houston Hubs & GMB Direction Requests</a>
+                <a href="#social-video" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Meta Ads & Omnichannel Video</a>
+                <a href="#takeaways" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Strategic Takeaways</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Stream -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-12 sm:space-y-16">
+
+        <!-- 1. HERO & EXECUTIVE OVERVIEW -->
+        <section id="overview" class="card-base p-6 sm:p-10 lg:p-12 relative overflow-hidden bg-gradient-to-br from-white via-orange-50/40 to-amber-50/30 border-slate-200">
+            <div class="relative z-10 space-y-8">
+                
+                <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-orange-100/80 border border-orange-200 text-orange-800 text-xs font-semibold">
+                    <span class="w-2 h-2 rounded-full bg-orange-600 animate-pulse"></span>
+                    <span>On-Demand App & Utility Rental Services Growth Case Study</span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+                    <div class="lg:col-span-2 space-y-4">
+                        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
+                            Scaling On-Demand Trailer Rentals to <span class="gradient-heading">1,513+ App Downloads & Bookings</span>
+                        </h1>
+                        <p class="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
+                            Moovalot (<a href="https://www.moovalot.com/" target="_blank" class="text-orange-600 font-semibold hover:underline">moovalot.com</a>) is an innovative app-based utility trailer rental platform in Houston, Texas, enabling DIY movers, landscapers, and contractors to <em>Scan, Rent, and Go</em> from convenient local retail hubs. We orchestrated a hyper-local multi-channel acquisition engine across <strong>Google Search & App Install Campaigns (generating 13,109+ clicks & 1,513+ app installs), GMB local map interactions across 7 Houston hubs, Meta video ads ($0.30 CPC), and strict negative-keyword waste filtration</strong>.
+                        </p>
+
+                        <!-- Client Tags -->
+                        <div class="flex flex-wrap gap-2.5 pt-2">
+                            <span class="inline-flex items-center px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-700 shadow-xs">
+                                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-orange-600 mr-1.5"></i> Market: Greater Houston Metropolitan Area, Texas
+                            </span>
+                            <span class="inline-flex items-center px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-700 shadow-xs">
+                                <i data-lucide="smartphone" class="w-3.5 h-3.5 text-sky-600 mr-1.5"></i> Model: Mobile App Booking (iOS / Android) & Local Hubs
+                            </span>
+                            <span class="inline-flex items-center px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-700 shadow-xs">
+                                <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-600 mr-1.5"></i> Focus: 5x8 Utility Trailers, 1-Hr Free Promo & Scan-Rent-Go
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Client Objective Callout Box -->
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm space-y-3.5">
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center">
+                            <i data-lucide="sparkles" class="w-4 h-4 text-orange-600 mr-1.5"></i> Core Growth Mandates
+                        </h3>
+                        <ul class="space-y-2.5 text-xs text-slate-600">
+                            <li class="flex items-start">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-orange-600 mr-2 flex-shrink-0 mt-0.5"></i>
+                                <span><strong>App Install Scaling:</strong> Drive high-intent iOS and Android downloads for frictionless on-demand trailer unlocking.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-orange-600 mr-2 flex-shrink-0 mt-0.5"></i>
+                                <span><strong>Inbound Phone & Booking Capture:</strong> Generate commercial trailer inquiries and direct app rental events.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-orange-600 mr-2 flex-shrink-0 mt-0.5"></i>
+                                <span><strong>GMB Local Optimization:</strong> Scale map direction requests across 7 Houston retail hubs.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-orange-600 mr-2 flex-shrink-0 mt-0.5"></i>
+                                <span><strong>Search Waste Prevention:</strong> Block non-applicable trailer searches (semi, boat, horse, dump trailers).</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 6 Core KPI Hero Cards -->
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3.5 sm:gap-4 pt-6 border-t border-slate-200">
+                    
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200 text-center shadow-xs card-hover">
+                        <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">App Installs</span>
+                        <div class="text-2xl sm:text-3xl font-extrabold text-orange-600 font-display mt-0.5">1,513+</div>
+                        <span class="text-[11px] text-orange-700 font-semibold flex items-center justify-center mt-1">
+                            <i data-lucide="download" class="w-3 h-3 mr-1"></i> Android & iOS
+                        </span>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200 text-center shadow-xs card-hover">
+                        <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">Total Paid Clicks</span>
+                        <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display mt-0.5">13,109</div>
+                        <span class="text-[11px] text-slate-500 font-medium mt-1 block">824K+ Impressions</span>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200 text-center shadow-xs card-hover">
+                        <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">Phone Inquiries</span>
+                        <div class="text-2xl sm:text-3xl font-extrabold text-sky-600 font-display mt-0.5">302+</div>
+                        <span class="text-[11px] text-sky-700 font-medium mt-1 block">High Intent Calls</span>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200 text-center shadow-xs card-hover">
+                        <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">Direct Rental Events</span>
+                        <div class="text-2xl sm:text-3xl font-extrabold text-emerald-600 font-display mt-0.5">101+</div>
+                        <span class="text-[11px] text-emerald-700 font-semibold mt-1 block">App Bookings</span>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200 text-center shadow-xs card-hover">
+                        <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">Avg. Google CPC</span>
+                        <div class="text-2xl sm:text-3xl font-extrabold text-indigo-600 font-display mt-0.5">$0.50</div>
+                        <span class="text-[11px] text-indigo-700 font-medium mt-1 block">As Low as $0.19</span>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200 text-center shadow-xs card-hover">
+                        <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">GMB Hub Directions</span>
+                        <div class="text-2xl sm:text-3xl font-extrabold text-amber-600 font-display mt-0.5">400+</div>
+                        <span class="text-[11px] text-amber-700 font-medium mt-1 block">7 Houston Locations</span>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 2. SERVICE MODEL & VALUE PROPOSITION -->
+        <section id="service-model" class="card-base p-6 sm:p-10 space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+                <div>
+                    <div class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-md bg-orange-50 text-orange-700 text-xs font-bold mb-1.5 border border-orange-100">
+                        <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+                        <span>Disruptive Rental Model</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">How Moovalot Reinvents Trailer Rentals</h2>
+                </div>
+            </div>
+
+            <!-- 3 Pillar Framework -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3 card-hover">
+                    <div class="w-10 h-10 rounded-xl bg-orange-100 text-orange-700 flex items-center justify-center font-bold">
+                        <i data-lucide="qr-code" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-900">1. Scan, Rent, Go App Flow</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Eliminates counter wait times and paperwork. Users download the Moovalot app, scan the trailer QR code at any Houston hub, and unlock instantly.
+                    </p>
+                    <div class="pt-2 border-t border-slate-200 text-[11px] font-semibold text-orange-700">
+                        <span>1,513+ Total App Downloads</span>
+                    </div>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3 card-hover">
+                    <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center font-bold">
+                        <i data-lucide="clock" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-900">2. 1-Hour Free Promotional Hook</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Top-performing ad hook giving customers their first hour free. Lowered customer acquisition barriers and drove rapid initial adoption among local contractors.
+                    </p>
+                    <div class="pt-2 border-t border-slate-200 text-[11px] font-semibold text-sky-700">
+                        <span>High-Converting Ad Asset</span>
+                    </div>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3 card-hover">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">
+                        <i data-lucide="map-pin" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-900">3. Neighborhood Hub Accessibility</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Positioned trailers across major shopping centers (Long Point Rd, Bellaire Blvd, W 18th St, Westheimer), enabling instant pickup within 10 minutes of residential movers.
+                    </p>
+                    <div class="pt-2 border-t border-slate-200 text-[11px] font-semibold text-emerald-700">
+                        <span>400+ GMB Map Directions</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. GOOGLE ADS APP INSTALLS & MONTHLY SCALING -->
+        <section id="google-ads" class="card-base p-6 sm:p-10 space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+                <div>
+                    <div class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-md bg-sky-50 text-sky-700 text-xs font-bold mb-1.5 border border-sky-100">
+                        <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+                        <span>Paid Acquisition Engine</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Google Ads Performance & App Downloads</h2>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="bg-slate-50/70 p-5 rounded-2xl border border-slate-200">
+                    <h4 class="text-sm font-bold text-slate-800 mb-4 flex items-center">
+                        <i data-lucide="bar-chart-2" class="w-4 h-4 text-orange-600 mr-2"></i> Monthly App Downloads (Android vs iOS)
+                    </h4>
+                    <div class="h-64 w-full">
+                        <canvas id="moovalotAppChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="bg-slate-50/70 p-5 rounded-2xl border border-slate-200">
+                    <h4 class="text-sm font-bold text-slate-800 mb-4 flex items-center">
+                        <i data-lucide="trending-up" class="w-4 h-4 text-sky-600 mr-2"></i> Monthly Paid Clicks & Inbound Phone Inquiries
+                    </h4>
+                    <div class="h-64 w-full">
+                        <canvas id="moovalotClicksChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Monthly Detailed Performance Table -->
+            <div class="space-y-3">
+                <h4 class="text-sm font-bold text-slate-800 flex items-center">
+                    <i data-lucide="calendar" class="w-4 h-4 text-orange-600 mr-2"></i> Audited Monthly Acquisition Tracking Breakdown
+                </h4>
+                <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                    <table class="w-full text-xs text-left text-slate-700">
+                        <thead class="text-[11px] uppercase bg-slate-100 text-slate-600 border-b border-slate-200">
+                            <tr>
+                                <th class="px-4 py-3 font-bold">Month</th>
+                                <th class="px-4 py-3 font-bold">Impressions</th>
+                                <th class="px-4 py-3 font-bold">Clicks</th>
+                                <th class="px-4 py-3 font-bold">Avg. CPC ($)</th>
+                                <th class="px-4 py-3 font-bold">Android Installs</th>
+                                <th class="px-4 py-3 font-bold">iOS Downloads</th>
+                                <th class="px-4 py-3 font-bold">Phone Calls</th>
+                                <th class="px-4 py-3 font-bold">Rental Events</th>
+                                <th class="px-4 py-3 font-bold">Media Spend ($)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 bg-white">
+                            <tr class="hover:bg-slate-50/80">
+                                <td class="px-4 py-2.5 font-bold text-slate-900">May</td>
+                                <td class="px-4 py-2.5 font-bold text-orange-600">432,839</td>
+                                <td class="px-4 py-2.5 font-bold text-slate-900">2,825</td>
+                                <td class="px-4 py-2.5 font-semibold text-emerald-600">$0.64</td>
+                                <td class="px-4 py-2.5 font-extrabold text-emerald-600">367 Installs</td>
+                                <td class="px-4 py-2.5 font-bold text-sky-600">78 Downloads</td>
+                                <td class="px-4 py-2.5 font-bold text-slate-900">33 Calls</td>
+                                <td class="px-4 py-2.5 font-bold text-orange-600">19 Rentals</td>
+                                <td class="px-4 py-2.5 font-semibold">$1,801.30</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/80">
+                                <td class="px-4 py-2.5 font-bold text-slate-900">June</td>
+                                <td class="px-4 py-2.5">38,783</td>
+                                <td class="px-4 py-2.5">1,616</td>
+                                <td class="px-4 py-2.5 font-semibold text-emerald-600">$0.76</td>
+                                <td class="px-4 py-2.5 font-bold text-emerald-600">266 Installs</td>
+                                <td class="px-4 py-2.5 font-bold text-sky-600">56 Downloads</td>
+                                <td class="px-4 py-2.5 font-bold text-slate-900">28 Calls</td>
+                                <td class="px-4 py-2.5 font-bold text-orange-600">13 Rentals</td>
+                                <td class="px-4 py-2.5 font-semibold">$1,222.55</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/80">
+                                <td class="px-4 py-2.5 font-bold text-slate-900">July</td>
+                                <td class="px-4 py-2.5">63,657</td>
+                                <td class="px-4 py-2.5">1,546</td>
+                                <td class="px-4 py-2.5">$1.54</td>
+                                <td class="px-4 py-2.5">76 Installs</td>
+                                <td class="px-4 py-2.5 font-bold text-sky-600">72 Downloads</td>
+                                <td class="px-4 py-2.5 font-extrabold text-sky-700">67 Calls</td>
+                                <td class="px-4 py-2.5 font-bold text-orange-600">13 Rentals</td>
+                                <td class="px-4 py-2.5 font-semibold">$1,532.83</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/80">
+                                <td class="px-4 py-2.5 font-bold text-slate-900">August</td>
+                                <td class="px-4 py-2.5">74,976</td>
+                                <td class="px-4 py-2.5">2,227</td>
+                                <td class="px-4 py-2.5 font-semibold text-emerald-600">$0.81</td>
+                                <td class="px-4 py-2.5 font-bold text-emerald-600">99 Installs</td>
+                                <td class="px-4 py-2.5 font-bold text-sky-600">76 Downloads</td>
+                                <td class="px-4 py-2.5 font-bold text-slate-900">57 Calls</td>
+                                <td class="px-4 py-2.5 font-bold text-orange-600">10 Rentals</td>
+                                <td class="px-4 py-2.5 font-semibold">$1,796.98</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/80">
+                                <td class="px-4 py-2.5 font-bold text-slate-900">September</td>
+                                <td class="px-4 py-2.5">99,895</td>
+                                <td class="px-4 py-2.5">1,906</td>
+                                <td class="px-4 py-2.5">$1.01</td>
+                                <td class="px-4 py-2.5 font-bold text-emerald-600">130 Installs</td>
+                                <td class="px-4 py-2.5 font-bold text-sky-600">60 Downloads</td>
+                                <td class="px-4 py-2.5 font-bold text-slate-900">41 Calls</td>
+                                <td class="px-4 py-2.5 font-bold text-orange-600">18 Rentals</td>
+                                <td class="px-4 py-2.5 font-semibold">$1,915.95</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/80">
+                                <td class="px-4 py-2.5 font-bold text-slate-900">October</td>
+                                <td class="px-4 py-2.5">114,307</td>
+                                <td class="px-4 py-2.5 font-extrabold text-orange-600">2,989 Peak</td>
+                                <td class="px-4 py-2.5 font-semibold text-emerald-600">$0.82</td>
+                                <td class="px-4 py-2.5 font-bold text-emerald-600">170 Installs</td>
+                                <td class="px-4 py-2.5 font-bold text-sky-600">63 Downloads</td>
+                                <td class="px-4 py-2.5 font-extrabold text-sky-700">74 Calls Peak</td>
+                                <td class="px-4 py-2.5 font-extrabold text-orange-600">28 Rentals Peak</td>
+                                <td class="px-4 py-2.5 font-semibold">$2,438.62</td>
+                            </tr>
+                            <tr class="bg-slate-100 font-bold text-slate-900 border-t-2 border-slate-300">
+                                <td class="px-4 py-3">TOTAL AUDITED</td>
+                                <td class="px-4 py-3 font-extrabold text-slate-900">824,450+</td>
+                                <td class="px-4 py-3 font-extrabold text-orange-700">13,109 Clicks</td>
+                                <td class="px-4 py-3 font-extrabold text-emerald-700">$0.81 Avg</td>
+                                <td class="px-4 py-3 font-extrabold text-emerald-700">1,108 Android</td>
+                                <td class="px-4 py-3 font-extrabold text-sky-700">405 iOS</td>
+                                <td class="px-4 py-3 font-extrabold text-sky-700">302 Inbound Calls</td>
+                                <td class="px-4 py-3 font-extrabold text-orange-700">101 Rentals</td>
+                                <td class="px-4 py-3 font-extrabold text-slate-900">$10,708.23</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. HOUSTON HUBS & GOOGLE MY BUSINESS (GMB) -->
+        <section id="gmb-locations" class="card-base p-6 sm:p-10 space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+                <div>
+                    <div class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-xs font-bold mb-1.5 border border-emerald-100">
+                        <i data-lucide="map" class="w-3.5 h-3.5"></i>
+                        <span>Hyper-Local Infrastructure</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Houston Retail Hubs & GMB Direction Requests</h2>
+                </div>
+            </div>
+
+            <!-- Hub Table -->
+            <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                <table class="w-full text-xs text-left text-slate-700">
+                    <thead class="text-[11px] uppercase bg-slate-100 text-slate-600 border-b border-slate-200">
+                        <tr>
+                            <th class="px-4 py-3 font-bold">Houston Hub Location</th>
+                            <th class="px-4 py-3 font-bold">Direction Requests</th>
+                            <th class="px-4 py-3 font-bold">Website Clicks</th>
+                            <th class="px-4 py-3 font-bold">Direct Calls</th>
+                            <th class="px-4 py-3 font-bold">Hub Rental Activity</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 bg-white">
+                        <tr class="hover:bg-slate-50/80">
+                            <td class="px-4 py-2.5 font-bold text-slate-900">7971 Long Point Rd</td>
+                            <td class="px-4 py-2.5 font-bold text-emerald-600">88 Requests</td>
+                            <td class="px-4 py-2.5 font-bold text-sky-600">17 Clicks</td>
+                            <td class="px-4 py-2.5 font-semibold text-slate-900">6 Calls</td>
+                            <td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800">#1 Busiest Hub</span></td>
+                        </tr>
+                        <tr class="hover:bg-slate-50/80">
+                            <td class="px-4 py-2.5 font-bold text-slate-900">1525 W 18th St</td>
+                            <td class="px-4 py-2.5 font-bold text-emerald-600">83 Requests</td>
+                            <td class="px-4 py-2.5 font-bold text-sky-600">8 Clicks</td>
+                            <td class="px-4 py-2.5 font-semibold text-slate-900">2 Calls</td>
+                            <td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-100 text-emerald-800">High Volume</span></td>
+                        </tr>
+                        <tr class="hover:bg-slate-50/80">
+                            <td class="px-4 py-2.5 font-bold text-slate-900">1027 Blalock Road</td>
+                            <td class="px-4 py-2.5 font-bold text-emerald-600">67 Requests</td>
+                            <td class="px-4 py-2.5 font-bold text-sky-600">4 Clicks</td>
+                            <td class="px-4 py-2.5 font-semibold text-slate-900">1 Call</td>
+                            <td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-sky-100 text-sky-800">Contractor Hub</span></td>
+                        </tr>
+                        <tr class="hover:bg-slate-50/80">
+                            <td class="px-4 py-2.5 font-bold text-slate-900">1455 Wirt Road</td>
+                            <td class="px-4 py-2.5 font-bold text-emerald-600">58 Requests</td>
+                            <td class="px-4 py-2.5 font-bold text-sky-600">2 Clicks</td>
+                            <td class="px-4 py-2.5 font-semibold text-slate-900">1 Call</td>
+                            <td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-sky-100 text-sky-800">Steady Bookings</span></td>
+                        </tr>
+                        <tr class="hover:bg-slate-50/80">
+                            <td class="px-4 py-2.5 font-bold text-slate-900">5130 Bellaire Blvd, Bellaire</td>
+                            <td class="px-4 py-2.5 font-bold text-emerald-600">56 Requests</td>
+                            <td class="px-4 py-2.5 font-bold text-sky-600">4 Clicks</td>
+                            <td class="px-4 py-2.5 font-semibold text-slate-900">1 Call</td>
+                            <td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-sky-100 text-sky-800">Residential Moving</span></td>
+                        </tr>
+                        <tr class="hover:bg-slate-50/80">
+                            <td class="px-4 py-2.5 font-bold text-slate-900">7601 Westheimer Rd</td>
+                            <td class="px-4 py-2.5 font-bold text-emerald-600">45 Requests</td>
+                            <td class="px-4 py-2.5 font-bold text-sky-600">1 Click</td>
+                            <td class="px-4 py-2.5 font-semibold text-slate-900">1 Call</td>
+                            <td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-sky-100 text-sky-800">Retail Pickup</span></td>
+                        </tr>
+                        <tr class="hover:bg-slate-50/80">
+                            <td class="px-4 py-2.5 font-bold text-slate-900">901 N Shepherd Dr</td>
+                            <td class="px-4 py-2.5 font-bold text-emerald-600">39 Requests</td>
+                            <td class="px-4 py-2.5 font-bold text-sky-600">5 Clicks</td>
+                            <td class="px-4 py-2.5 font-semibold text-slate-900">2 Calls</td>
+                            <td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-sky-100 text-sky-800">Central Houston</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 5. META ADS & VIDEO REELS GROWTH -->
+        <section id="social-video" class="card-base p-6 sm:p-10 space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+                <div>
+                    <div class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-md bg-purple-50 text-purple-700 text-xs font-bold mb-1.5 border border-purple-100">
+                        <i data-lucide="video" class="w-3.5 h-3.5"></i>
+                        <span>Meta & Video Storytelling</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Meta Demonstration Ads & Social Video Engagement</h2>
+                </div>
+            </div>
+
+            <!-- 4 Social Highlights -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center">
+                    <span class="text-xs text-slate-500 font-medium">Meta Link Clicks</span>
+                    <div class="text-2xl font-extrabold text-orange-600 font-display mt-0.5">2,200+</div>
+                    <span class="text-[11px] text-orange-700 font-semibold">$0.30 – $0.45 CPC</span>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center">
+                    <span class="text-xs text-slate-500 font-medium">Facebook Video Views</span>
+                    <div class="text-2xl font-extrabold text-blue-600 font-display mt-0.5">43.8K</div>
+                    <span class="text-[11px] text-blue-700 font-semibold">31K+ Reach</span>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center">
+                    <span class="text-xs text-slate-500 font-medium">YouTube Watch Time</span>
+                    <div class="text-2xl font-extrabold text-red-600 font-display mt-0.5">88.9 Hrs</div>
+                    <span class="text-[11px] text-red-700 font-semibold">16.7K Views</span>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center">
+                    <span class="text-xs text-slate-500 font-medium">Instagram Reels Views</span>
+                    <div class="text-2xl font-extrabold text-purple-600 font-display mt-0.5">18.2K</div>
+                    <span class="text-[11px] text-purple-700 font-semibold">8.5K Reach</span>
+                </div>
+            </div>
+
+            <!-- Negative Keyword Waste Prevention Box -->
+            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+                <h4 class="text-sm font-bold text-slate-900 flex items-center">
+                    <i data-lucide="shield-alert" class="w-4 h-4 text-red-600 mr-2"></i> Negative Keyword Optimization & Waste Elimination
+                </h4>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                    By proactively adding negative keyword blocklists for commercial semi-trailers (<em>dump trailers, horse trailers, 40ft gooseneck trailers, boat trailers, mobile office trailers, refrigerated haulers</em>), we eliminated irrelevant search waste, focusing 100% of the media spend on high-converting <strong>5x8 utility and residential moving rentals</strong>.
+                </p>
+            </div>
+        </section>
+
+        <!-- 6. STRATEGIC TAKEAWAYS -->
+        <section id="takeaways" class="card-base p-8 sm:p-10 bg-gradient-to-r from-slate-900 via-orange-950 to-slate-900 text-white space-y-6">
+            <div class="flex items-center space-x-3">
+                <div class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center text-orange-400 border border-white/10">
+                    <i data-lucide="award" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h3 class="text-xl sm:text-2xl font-bold font-display">Executive Summary & Strategic Growth Takeaways</h3>
+                    <p class="text-xs text-slate-300">How Moovalot scaled on-demand utility trailer rentals across Houston</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 text-xs">
+                <div class="p-4 rounded-xl bg-white/5 border border-white/10 space-y-2">
+                    <span class="font-bold text-orange-400 text-sm block">1. Frictionless App Acquisition</span>
+                    <p class="text-slate-300 leading-relaxed">
+                        App install campaigns combined with the <em>"1-Hour Free"</em> promotional hook generated <strong>1,513+ app downloads</strong> at a highly efficient average CPC of $0.81.
+                    </p>
+                </div>
+                <div class="p-4 rounded-xl bg-white/5 border border-white/10 space-y-2">
+                    <span class="font-bold text-sky-400 text-sm block">2. Hyper-Local GMB Map Integration</span>
+                    <p class="text-slate-300 leading-relaxed">
+                        Optimizing GMB profiles for 7 retail hubs drove <strong>400+ direction requests</strong> and established Moovalot as Houston's top utility trailer provider.
+                    </p>
+                </div>
+                <div class="p-4 rounded-xl bg-white/5 border border-white/10 space-y-2">
+                    <span class="font-bold text-emerald-400 text-sm block">3. Aggressive Negative Keyword Control</span>
+                    <p class="text-slate-300 leading-relaxed">
+                        Filtering out non-target industrial categories protected budget integrity and maximized booking volume across residential movers and landscapers.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Clean Footer -->
+    <footer class="mt-12 border-t border-slate-200 bg-white py-8 text-center text-xs text-slate-500 space-y-1.5">
+        <p class="font-semibold text-slate-700">Moovalot &bull; Confidential Rental App & Digital Marketing Case Study</p>
+        <p class="text-slate-400">&copy; 2026 Performance Marketing & Digital Growth Portfolio. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Scripts for Charts and Responsive Navigation -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Setup Chart.js Charts for Light Theme
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // Chart 1: App Downloads (Android vs iOS)
+            const ctx1 = document.getElementById('moovalotAppChart').getContext('2d');
+            new Chart(ctx1, {
+                type: 'bar',
+                data: {
+                    labels: ['May', 'June', 'July', 'August', 'September', 'October'],
+                    datasets: [
+                        {
+                            label: 'Android Installs',
+                            data: [367, 266, 76, 99, 130, 170],
+                            backgroundColor: '#ea580c',
+                            borderRadius: 6
+                        },
+                        {
+                            label: 'iOS Downloads',
+                            data: [78, 56, 72, 76, 60, 63],
+                            backgroundColor: '#0284c7',
+                            borderRadius: 6
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { labels: { color: '#475569', font: { size: 11, weight: '600' } } }
+                    },
+                    scales: {
+                        x: { grid: { color: '#f1f5f9' }, ticks: { color: '#64748b', font: { size: 10 } } },
+                        y: { grid: { color: '#f1f5f9' }, ticks: { color: '#64748b', font: { size: 10 } } }
+                    }
+                }
+            });
+
+            // Chart 2: Clicks & Phone Inquiries Line Chart
+            const ctx2 = document.getElementById('moovalotClicksChart').getContext('2d');
+            new Chart(ctx2, {
+                type: 'line',
+                data: {
+                    labels: ['May', 'June', 'July', 'August', 'September', 'October'],
+                    datasets: [
+                        {
+                            label: 'Phone Inquiries',
+                            data: [33, 28, 67, 57, 41, 74],
+                            borderColor: '#0284c7',
+                            backgroundColor: 'rgba(2, 132, 199, 0.1)',
+                            fill: true,
+                            tension: 0.3,
+                            pointRadius: 4,
+                            pointBackgroundColor: '#0284c7',
+                            yAxisID: 'y1'
+                        },
+                        {
+                            label: 'Paid Clicks',
+                            data: [2825, 1616, 1546, 2227, 1906, 2989],
+                            borderColor: '#ea580c',
+                            borderWidth: 2,
+                            tension: 0.3,
+                            pointRadius: 4,
+                            pointBackgroundColor: '#ea580c',
+                            yAxisID: 'y'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: { mode: 'index', intersect: false },
+                    plugins: {
+                        legend: { labels: { color: '#475569', font: { size: 11, weight: '600' } } }
+                    },
+                    scales: {
+                        x: { grid: { color: '#f1f5f9' }, ticks: { color: '#64748b', font: { size: 10 } } },
+                        y: {
+                            type: 'linear',
+                            display: true,
+                            position: 'left',
+                            title: { display: true, text: 'Clicks', color: '#ea580c', font: { size: 10, weight: 'bold' } },
+                            grid: { color: '#f1f5f9' },
+                            ticks: { color: '#64748b', font: { size: 10 } }
+                        },
+                        y1: {
+                            type: 'linear',
+                            display: true,
+                            position: 'right',
+                            title: { display: true, text: 'Calls', color: '#0284c7', font: { size: 10, weight: 'bold' } },
+                            grid: { drawOnChartArea: false },
+                            ticks: { color: '#64748b', font: { size: 10 } }
+                        }
+                    }
+                }
+            });
+
+        });
+    </script>
+</body>
+</html>
