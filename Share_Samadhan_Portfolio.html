@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Share Samadhan - Growth Marketing & Revenue Portfolio</title>
+    <title>Share Samadhan Ltd - 13-Month Performance Marketing & Lead Gen Case Study</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -14,16 +14,18 @@
                         primary: {
                             50: '#f0f9ff',
                             100: '#e0f2fe',
-                            500: '#0ea5e9',
-                            600: '#0284c7',
-                            700: '#0369a1',
-                            800: '#075985',
-                            900: '#0c4a6e'
+                            500: '#0284c7',
+                            600: '#0369a1',
+                            700: '#075985',
+                            800: '#0c4a6e',
+                            900: '#082f49'
                         },
-                        navy: {
-                            800: '#1e293b',
-                            900: '#0f172a',
-                            950: '#090d16'
+                        emerald: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857'
                         }
                     },
                     fontFamily: {
@@ -65,26 +67,15 @@
             transition: all 0.25s ease-in-out;
         }
         .gradient-heading {
-            background: linear-gradient(135deg, #0284c7 0%, #4f46e5 100%);
+            background: linear-gradient(135deg, #0284c7 0%, #059669 55%, #4f46e5 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
-        /* Custom scrollbar */
-        ::-webkit-scrollbar {
-            width: 7px;
-            height: 7px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #f1f5f9;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #94a3b8;
-        }
-                        @media print {
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        @media print {
             @page {
                 size: A4 portrait;
                 margin: 8mm 8mm 8mm 8mm;
@@ -112,7 +103,6 @@
                 margin: 0 !important;
                 padding: 0 !important;
             }
-            /* Collapse excessive margins and section gaps */
             .space-y-12 > :not([hidden]) ~ :not([hidden]),
             .space-y-16 > :not([hidden]) ~ :not([hidden]),
             .space-y-8 > :not([hidden]) ~ :not([hidden]) {
@@ -126,13 +116,8 @@
                 margin-top: 5px !important;
                 margin-bottom: 0 !important;
             }
-            .gap-8, .gap-6 {
-                gap: 8px !important;
-            }
-            .gap-5, .gap-4, .gap-3.5 {
-                gap: 6px !important;
-            }
-            /* Compact padding on sections & cards */
+            .gap-8, .gap-6 { gap: 8px !important; }
+            .gap-5, .gap-4, .gap-3.5 { gap: 6px !important; }
             section {
                 margin: 0 0 10px 0 !important;
                 padding: 10px 12px !important;
@@ -150,72 +135,19 @@
                 page-break-inside: avoid !important;
                 break-inside: avoid !important;
             }
-            /* Typography scaling */
-            h1, h2, h3 {
-                page-break-after: avoid !important;
-                break-after: avoid !important;
-            }
-            h1 {
-                font-size: 15pt !important;
-                line-height: 1.15 !important;
-                margin-bottom: 4px !important;
-            }
-            h2 {
-                font-size: 12pt !important;
-                line-height: 1.2 !important;
-                margin-bottom: 4px !important;
-            }
-            h3 {
-                font-size: 10.5pt !important;
-                line-height: 1.2 !important;
-                margin-bottom: 2px !important;
-            }
-            h4 {
-                font-size: 9.5pt !important;
-                margin-bottom: 2px !important;
-            }
-            p {
-                font-size: 8.5pt !important;
-                line-height: 1.25 !important;
-                margin-bottom: 3px !important;
-            }
-            /* Compact Tables */
-            table {
-                width: 100% !important;
-                font-size: 7pt !important;
-                border-collapse: collapse !important;
-            }
-            th, td {
-                padding: 2.5px 4px !important;
-                border: 1px solid #e2e8f0 !important;
-            }
-            tr {
-                page-break-inside: avoid !important;
-                break-inside: avoid !important;
-            }
-            /* Visual Canvas & Charts */
-            canvas {
-                max-height: 140px !important;
-                width: 100% !important;
-                page-break-inside: avoid !important;
-                break-inside: avoid !important;
-            }
-            .h-64, .h-72, .h-80 {
-                height: 140px !important;
-            }
-            /* Images */
-            img {
-                max-height: 140px !important;
-                object-fit: contain !important;
-                page-break-inside: avoid !important;
-                break-inside: avoid !important;
-            }
-            footer {
-                margin-top: 6px !important;
-                padding-top: 4px !important;
-                font-size: 7pt !important;
-                page-break-inside: avoid !important;
-            }
+            h1, h2, h3 { page-break-after: avoid !important; break-after: avoid !important; }
+            h1 { font-size: 15pt !important; line-height: 1.15 !important; margin-bottom: 4px !important; }
+            h2 { font-size: 12pt !important; line-height: 1.2 !important; margin-bottom: 4px !important; }
+            h3 { font-size: 10.5pt !important; line-height: 1.2 !important; margin-bottom: 2px !important; }
+            h4 { font-size: 9.5pt !important; margin-bottom: 2px !important; }
+            p { font-size: 8.5pt !important; line-height: 1.25 !important; margin-bottom: 3px !important; }
+            table { width: 100% !important; font-size: 7pt !important; border-collapse: collapse !important; }
+            th, td { padding: 2.5px 4px !important; border: 1px solid #e2e8f0 !important; }
+            tr { page-break-inside: avoid !important; break-inside: avoid !important; }
+            canvas { max-height: 140px !important; width: 100% !important; page-break-inside: avoid !important; break-inside: avoid !important; }
+            .h-64, .h-72, .h-80 { height: 140px !important; }
+            img { max-height: 140px !important; object-fit: contain !important; page-break-inside: avoid !important; break-inside: avoid !important; }
+            footer { margin-top: 6px !important; padding-top: 4px !important; font-size: 7pt !important; page-break-inside: avoid !important; }
         }
     </style>
 </head>
@@ -228,43 +160,41 @@
                 
                 <!-- Logo & Brand Info -->
                 <div class="flex items-center space-x-3 flex-shrink-0">
-                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-tr from-sky-600 to-indigo-600 flex items-center justify-center shadow-md shadow-sky-600/20 flex-shrink-0">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-tr from-sky-600 via-emerald-600 to-indigo-700 flex items-center justify-center shadow-md shadow-sky-600/20 flex-shrink-0">
                         <i data-lucide="shield-check" class="w-6 h-6 text-white"></i>
                     </div>
                     <div class="min-w-0">
                         <div class="flex items-center space-x-2">
                             <span class="font-extrabold text-base sm:text-lg text-slate-900 truncate font-display">Share Samadhan Ltd</span>
-                            <span class="hidden sm:inline-flex px-2 py-0.5 text-[11px] font-semibold rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-                                Verified Case Study
+                            <span class="hidden sm:inline-flex px-2 py-0.5 text-[11px] font-semibold rounded-full bg-sky-50 text-sky-700 border border-sky-200">
+                                BSE SME: SHARESAM
                             </span>
                         </div>
-                        <p class="text-xs text-slate-500 truncate hidden xs:block">High-Value Financial Asset Recovery & Growth Case Study</p>
+                        <p class="text-xs text-slate-500 truncate hidden xs:block">13-Month Wealth Recovery & Omnichannel Lead Scale (Nov 2025 – Nov 2026)</p>
                     </div>
                 </div>
 
                 <!-- Desktop Smooth Navigation Links -->
                 <nav class="hidden lg:flex items-center space-x-1 text-xs font-semibold text-slate-600">
                     <a href="#overview" class="px-3 py-2 rounded-lg hover:text-sky-600 hover:bg-slate-50 transition-colors">Overview</a>
-                    <a href="#strategy" class="px-3 py-2 rounded-lg hover:text-sky-600 hover:bg-slate-50 transition-colors">Strategy</a>
-                    <a href="#google-ads" class="px-3 py-2 rounded-lg hover:text-sky-600 hover:bg-slate-50 transition-colors">Google Ads</a>
-                    <a href="#meta-ads" class="px-3 py-2 rounded-lg hover:text-sky-600 hover:bg-slate-50 transition-colors">Meta & Social</a>
-                    <a href="#seo-traffic" class="px-3 py-2 rounded-lg hover:text-sky-600 hover:bg-slate-50 transition-colors">SEO & GA4</a>
-                    <a href="#crm-pipeline" class="px-3 py-2 rounded-lg hover:text-sky-600 hover:bg-slate-50 transition-colors">CRM & Revenue</a>
-                    <a href="#proof-gallery" class="px-3 py-2 rounded-lg hover:text-sky-600 hover:bg-slate-50 transition-colors">Live Proofs</a>
+                    <a href="#paid-media" class="px-3 py-2 rounded-lg hover:text-sky-600 hover:bg-slate-50 transition-colors">Paid Media (4x)</a>
+                    <a href="#lead-channels" class="px-3 py-2 rounded-lg hover:text-sky-600 hover:bg-slate-50 transition-colors">17,782 CRM Leads</a>
+                    <a href="#seo-ga4" class="px-3 py-2 rounded-lg hover:text-sky-600 hover:bg-slate-50 transition-colors">SEO & Social</a>
+                    <a href="#crm-pipeline" class="px-3 py-2 rounded-lg hover:text-sky-600 hover:bg-slate-50 transition-colors">₹119.89 Cr Pipeline</a>
+                    <a href="#proof-gallery" class="px-3 py-2 rounded-lg hover:text-sky-600 hover:bg-slate-50 transition-colors">Proof</a>
                 </nav>
 
-                <!-- Actions: Visit Site & Print -->
+                <!-- Actions -->
                 <div class="flex items-center space-x-2.5 flex-shrink-0 no-print">
                     <a href="https://sharesamadhan.com/" target="_blank" class="inline-flex items-center space-x-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700 transition-all">
                         <i data-lucide="external-link" class="w-3.5 h-3.5 text-slate-500"></i>
-                        <span class="hidden sm:inline">Visit Client Site</span>
+                        <span class="hidden sm:inline">Visit Site</span>
                         <span class="sm:hidden">Site</span>
                     </a>
-                    <button onclick="window.print()" class="inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-500 hover:to-indigo-500 text-xs font-semibold text-white shadow-sm shadow-sky-600/30 transition-all">
+                    <button onclick="window.print()" class="inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-sky-600 to-emerald-600 hover:from-sky-500 hover:to-emerald-500 text-xs font-semibold text-white shadow-sm shadow-sky-600/30 transition-all">
                         <i data-lucide="printer" class="w-3.5 h-3.5"></i>
                         <span>Export / Print</span>
                     </button>
-                    <!-- Mobile Hamburger Toggle -->
                     <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200">
                         <i data-lucide="menu" class="w-5 h-5"></i>
                     </button>
@@ -274,73 +204,76 @@
 
             <!-- Mobile Navigation Drawer -->
             <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 py-3 space-y-1 text-sm font-medium text-slate-700">
-                <a href="#overview" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Overview</a>
-                <a href="#strategy" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Omnichannel Strategy</a>
-                <a href="#google-ads" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Google Ads Engine</a>
-                <a href="#meta-ads" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Meta Ads & Social</a>
-                <a href="#seo-traffic" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-slate-100">SEO & GA4 Organic</a>
-                <a href="#crm-pipeline" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-slate-100">CRM Pipeline & Revenue</a>
-                <a href="#proof-gallery" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Verified Proof Gallery</a>
+                <a href="#overview" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Overview & Milestones</a>
+                <a href="#paid-media" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Paid Media 4x Scale</a>
+                <a href="#lead-channels" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-slate-100">17,782 CRM Leads & NRI</a>
+                <a href="#seo-ga4" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-slate-100">SEO, GA4 & Social Growth</a>
+                <a href="#crm-pipeline" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-slate-100">₹119.89 Cr Pipeline</a>
+                <a href="#proof-gallery" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Platform Proof Gallery</a>
             </div>
         </div>
     </header>
 
-    <!-- Main Content Stream (Single Page Continuous Flow) -->
+    <!-- Main Content Stream -->
     <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-12 sm:space-y-16">
 
         <!-- 1. HERO & EXECUTIVE OVERVIEW -->
-        <section id="overview" class="card-base p-6 sm:p-10 lg:p-12 relative overflow-hidden bg-gradient-to-br from-white via-sky-50/40 to-indigo-50/30 border-slate-200">
+        <section id="overview" class="card-base p-6 sm:p-10 lg:p-12 relative overflow-hidden bg-gradient-to-br from-white via-sky-50/40 to-emerald-50/30 border-slate-200">
             <div class="relative z-10 space-y-8">
                 
                 <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-sky-100/80 border border-sky-200 text-sky-800 text-xs font-semibold">
                     <span class="w-2 h-2 rounded-full bg-sky-600 animate-pulse"></span>
-                    <span>High-Ticket B2C & NRI Lead Generation Case Study</span>
+                    <span>Audited 13-Month Performance Showcase • Nov 1, 2025 – Nov 23, 2026</span>
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
                     <div class="lg:col-span-2 space-y-4">
                         <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
-                            Scaling Unclaimed Wealth Recovery with <span class="gradient-heading">Predictable Lead Velocity</span>
+                            Scaling Wealth Recovery to <span class="gradient-heading">17,782 Verified Leads & ₹119.89 Cr Pipeline</span>
                         </h1>
                         <p class="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
-                            Share Samadhan Ltd (<a href="https://sharesamadhan.com/" target="_blank" class="text-sky-600 font-semibold hover:underline">sharesamadhan.com</a>) is India's premier advisory firm specializing in IEPF share recovery, unclaimed mutual funds/dividends, and physical share dematerialization. We engineered an integrated omnichannel digital acquisition engine that scaled annual volume to <strong>10,900+ leads</strong>, stabilized Google Ads CPL at <strong>₹84 – ₹90</strong>, captured <strong>#1 Google Search rankings across 20+ commercial queries</strong>, and built an active CRM sales pipeline of <strong>₹119.89 Crore</strong>.
+                            Share Samadhan Limited (<a href="https://sharesamadhan.com/" target="_blank" class="text-sky-600 font-semibold hover:underline">sharesamadhan.com</a>, BSE SME: <strong>SHARESAM</strong>) is India's largest unclaimed investment & IEPF recovery platform. Over a 13-month audited engagement, we engineered a compounding flywheel: <strong>paid leads scaled +283.9% (nearly 4x, from 440 to 1,689 leads/month)</strong> while <strong>blended CPL compressed by 60.5%–69.5% (down to ₹54.98)</strong>, Meta CPL dropped <strong>-88.6% to ₹32.74</strong>, and organic search reached <strong>3.09M GSC impressions</strong> with <strong>72 Page-1 keywords</strong>.
                         </p>
 
                         <!-- Client Tags -->
                         <div class="flex flex-wrap gap-2.5 pt-2">
                             <span class="inline-flex items-center px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-700 shadow-xs">
-                                <i data-lucide="tag" class="w-3.5 h-3.5 text-sky-600 mr-1.5"></i> Wealth Recovery & Legal-FinTech
+                                <i data-lucide="landmark" class="w-3.5 h-3.5 text-sky-600 mr-1.5"></i> IEPF, Unclaimed Shares & Physical-to-Demat
                             </span>
                             <span class="inline-flex items-center px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-700 shadow-xs">
-                                <i data-lucide="crosshair" class="w-3.5 h-3.5 text-indigo-600 mr-1.5"></i> High-Ticket Lead Gen & Mandate Closures
+                                <i data-lucide="globe" class="w-3.5 h-3.5 text-emerald-600 mr-1.5"></i> 456 Cross-Border NRI Leads (US, UK, UAE, SG)
                             </span>
                             <span class="inline-flex items-center px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-700 shadow-xs">
-                                <i data-lucide="globe" class="w-3.5 h-3.5 text-emerald-600 mr-1.5"></i> Target Market: Pan-India (Metro/Tier-1) & NRI Diaspora
+                                <i data-lucide="message-circle" class="w-3.5 h-3.5 text-indigo-600 mr-1.5"></i> WhatsApp AI Bot + Google + Meta Omnichannel
                             </span>
                         </div>
                     </div>
 
-                    <!-- Client Objective Callout Box -->
-                    <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm space-y-3.5">
+                    <!-- 10 Major Growth Milestones Callout -->
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm space-y-3">
                         <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center">
-                            <i data-lucide="sparkles" class="w-4 h-4 text-sky-600 mr-1.5"></i> Core Engagement Mandate
+                            <i data-lucide="sparkles" class="w-4 h-4 text-sky-600 mr-1.5"></i> Key 13-Month Breakthroughs
                         </h3>
-                        <ul class="space-y-2.5 text-xs text-slate-600">
+                        <ul class="space-y-2 text-xs text-slate-600">
                             <li class="flex items-start">
                                 <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 mr-2 flex-shrink-0 mt-0.5"></i>
-                                <span><strong>Intent Acquisition:</strong> Dominate search intent for IEPF claims, lost shares, and succession cases.</span>
+                                <span><strong>Total Inbound Leads:</strong> 1,090/mo → <strong>1,919/mo peak</strong> (+76.1%, 17,782 total).</span>
                             </li>
                             <li class="flex items-start">
                                 <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 mr-2 flex-shrink-0 mt-0.5"></i>
-                                <span><strong>CPL Efficiency:</strong> Lower Cost Per Lead from historical ₹120+ down to sub-₹90 while expanding spend.</span>
+                                <span><strong>Paid Leads (4x Scale):</strong> 440/mo → <strong>1,689/mo</strong> (+283.9%, 12,655 paid leads).</span>
                             </li>
                             <li class="flex items-start">
                                 <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 mr-2 flex-shrink-0 mt-0.5"></i>
-                                <span><strong>Organic Moat:</strong> Secure top-rank SERP visibility to reduce paid ad dependency over time.</span>
+                                <span><strong>Meta CPL Revolution:</strong> ₹287.65 → <strong>₹32.74</strong> (-88.6% cost drop).</span>
                             </li>
                             <li class="flex items-start">
                                 <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 mr-2 flex-shrink-0 mt-0.5"></i>
-                                <span><strong>Sales Realization:</strong> Streamline MQL-to-Mandate conversion stages to maximize signed client revenue.</span>
+                                <span><strong>Google Ads Scale:</strong> 208 → <strong>775 leads/mo</strong> (+272.6%), CPL down to ₹58.45.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 mr-2 flex-shrink-0 mt-0.5"></i>
+                                <span><strong>Organic Authority:</strong> <strong>3.09M GSC impressions</strong>, 72 Page-1 keywords, 6.71% CVR.</span>
                             </li>
                         </ul>
                     </div>
@@ -350,41 +283,39 @@
                 <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3.5 sm:gap-4 pt-6 border-t border-slate-200">
                     
                     <div class="bg-white rounded-2xl p-4 border border-slate-200 text-center shadow-xs card-hover">
-                        <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">Total Leads</span>
-                        <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display mt-0.5">10,900+</div>
-                        <span class="text-[11px] text-emerald-600 font-semibold flex items-center justify-center mt-1">
-                            <i data-lucide="trending-up" class="w-3 h-3 mr-1"></i> +52% YoY Scale
-                        </span>
+                        <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">Total CRM Leads</span>
+                        <div class="text-2xl sm:text-3xl font-extrabold text-sky-600 font-display mt-0.5">17,782</div>
+                        <span class="text-[11px] text-sky-700 font-semibold mt-1 block">Peak 1,919 / mo</span>
                     </div>
 
                     <div class="bg-white rounded-2xl p-4 border border-slate-200 text-center shadow-xs card-hover">
-                        <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">CRM Pipeline Value</span>
-                        <div class="text-2xl sm:text-3xl font-extrabold text-indigo-600 font-display mt-0.5">₹119.89 Cr</div>
-                        <span class="text-[11px] text-slate-500 font-medium mt-1 block">322 Active Cases</span>
+                        <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">Paid Leads (4x)</span>
+                        <div class="text-2xl sm:text-3xl font-extrabold text-emerald-600 font-display mt-0.5">12,655</div>
+                        <span class="text-[11px] text-emerald-700 font-semibold mt-1 block">₹88.29 Blended CPL</span>
                     </div>
 
                     <div class="bg-white rounded-2xl p-4 border border-slate-200 text-center shadow-xs card-hover">
-                        <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">Google 365d Conv.</span>
-                        <div class="text-2xl sm:text-3xl font-extrabold text-sky-600 font-display mt-0.5">5,599</div>
-                        <span class="text-[11px] text-sky-700 font-medium mt-1 block">₹90.10 Cost / Conv.</span>
+                        <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">Lowest Meta CPL</span>
+                        <div class="text-2xl sm:text-3xl font-extrabold text-purple-600 font-display mt-0.5">₹32.74</div>
+                        <span class="text-[11px] text-purple-700 font-semibold mt-1 block">-88.6% Reduction</span>
                     </div>
 
                     <div class="bg-white rounded-2xl p-4 border border-slate-200 text-center shadow-xs card-hover">
-                        <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">Avg. Google Ads CPL</span>
-                        <div class="text-2xl sm:text-3xl font-extrabold text-emerald-600 font-display mt-0.5">₹84.03</div>
-                        <span class="text-[11px] text-slate-500 font-medium mt-1 block">2024 Actuals (3.49K Leads)</span>
+                        <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">GSC Impressions</span>
+                        <div class="text-2xl sm:text-3xl font-extrabold text-indigo-600 font-display mt-0.5">3.09M</div>
+                        <span class="text-[11px] text-indigo-700 font-semibold mt-1 block">72 Page-1 Keywords</span>
                     </div>
 
                     <div class="bg-white rounded-2xl p-4 border border-slate-200 text-center shadow-xs card-hover">
-                        <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">Organic Clicks</span>
-                        <div class="text-2xl sm:text-3xl font-extrabold text-purple-600 font-display mt-0.5">+120.3%</div>
-                        <span class="text-[11px] text-purple-700 font-medium mt-1 block">18.7K → 41.2K Clicks</span>
+                        <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">GA4 Total Users</span>
+                        <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display mt-0.5">165.8K</div>
+                        <span class="text-[11px] text-slate-600 font-medium mt-1 block">2,685 Organic Leads</span>
                     </div>
 
                     <div class="bg-white rounded-2xl p-4 border border-slate-200 text-center shadow-xs card-hover">
-                        <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">Top 10 Keywords</span>
-                        <div class="text-2xl sm:text-3xl font-extrabold text-emerald-600 font-display mt-0.5">20+ #1s</div>
-                        <span class="text-[11px] text-emerald-700 font-medium mt-1 block">Up from 6 Keywords</span>
+                        <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">CRM Pipeline</span>
+                        <div class="text-2xl sm:text-3xl font-extrabold text-amber-600 font-display mt-0.5">₹119.89 Cr</div>
+                        <span class="text-[11px] text-amber-700 font-semibold mt-1 block">456 NRI Inquiries</span>
                     </div>
 
                 </div>
@@ -392,642 +323,77 @@
             </div>
         </section>
 
-        <!-- 2. OMNICHANNEL STRATEGY & CRM FUNNEL -->
-        <section id="strategy" class="card-base p-6 sm:p-10 space-y-8">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5">
-                <div>
-                    <div class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-md bg-sky-50 text-sky-700 text-xs font-bold mb-1.5 border border-sky-100">
-                        <i data-lucide="layers" class="w-3.5 h-3.5"></i>
-                        <span>Integrated Marketing Architecture</span>
-                    </div>
-                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Omnichannel Strategy & Conversion Lifecycle</h2>
-                </div>
-                <span class="px-3 py-1 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 border border-slate-200 self-start sm:self-auto">
-                    Full-Funnel Alignment
-                </span>
-            </div>
-
-            <!-- 4 Strategic Pillars -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2.5 card-hover">
-                    <div class="w-9 h-9 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center font-bold">
-                        <i data-lucide="search" class="w-5 h-5"></i>
-                    </div>
-                    <h3 class="text-base font-bold text-slate-900">1. High-Intent Capture</h3>
-                    <p class="text-xs text-slate-600 leading-relaxed">
-                        Intercepted high-value commercial search intent (IEPF claim, lost physical shares, unclaimed dividends) via exact-match Google Search and #1 organic rankings across 39+ keywords.
-                    </p>
-                    <div class="text-[11px] font-bold text-sky-700 pt-1">57.9K Clicks & 3,495 Google Leads</div>
-                </div>
-
-                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2.5 card-hover">
-                    <div class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center font-bold">
-                        <i data-lucide="users" class="w-5 h-5"></i>
-                    </div>
-                    <h3 class="text-base font-bold text-slate-900">2. Meta Lead Gen & NRI Targeting</h3>
-                    <p class="text-xs text-slate-600 leading-relaxed">
-                        Deployed friction-free Meta Instant Forms targeting NRI investors and family estate executors, supported by video creatives and brand awareness campaigns.
-                    </p>
-                    <div class="text-[11px] font-bold text-indigo-700 pt-1">989 Meta Leads @ ₹99 CPL</div>
-                </div>
-
-                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2.5 card-hover">
-                    <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold">
-                        <i data-lucide="mail-check" class="w-5 h-5"></i>
-                    </div>
-                    <h3 class="text-base font-bold text-slate-900">3. Automated Email Nurturing</h3>
-                    <p class="text-xs text-slate-600 leading-relaxed">
-                        Built a 26-tier automated drip engine delivering educational guides on IEPF procedures, re-engaging cold leads, and expanding the B2B affiliate associate network.
-                    </p>
-                    <div class="text-[11px] font-bold text-emerald-700 pt-1">176.7K Emails @ 11.74% Open Rate</div>
-                </div>
-
-                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2.5 card-hover">
-                    <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center font-bold">
-                        <i data-lucide="briefcase" class="w-5 h-5"></i>
-                    </div>
-                    <h3 class="text-base font-bold text-slate-900">4. CRM Sales Realization</h3>
-                    <p class="text-xs text-slate-600 leading-relaxed">
-                        Implemented rigorous lead assignment and valuation SLAs, driving high-ticket conversion from enquiry to document audit and mandate signing.
-                    </p>
-                    <div class="text-[11px] font-bold text-amber-700 pt-1">₹119.89 Cr Pipeline Valuation</div>
-                </div>
-            </div>
-
-            <!-- CRM 7-Stage Funnel Visual -->
-            <div class="space-y-3 pt-2">
-                <h3 class="text-sm font-bold text-slate-800 flex items-center">
-                    <i data-lucide="git-branch" class="w-4 h-4 text-sky-600 mr-2"></i> Lead Qualification & CRM Lifecycle Workflow
-                </h3>
-                <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5 text-center">
-                    <div class="p-3 rounded-xl bg-white border border-slate-200 text-xs space-y-1">
-                        <span class="text-slate-400 font-bold block text-[10px] uppercase">Stage 1</span>
-                        <span class="text-sky-600 font-bold block">Enquiry (MQL)</span>
-                        <p class="text-[10px] text-slate-500">Inbound Form / Call</p>
-                    </div>
-                    <div class="p-3 rounded-xl bg-white border border-slate-200 text-xs space-y-1">
-                        <span class="text-slate-400 font-bold block text-[10px] uppercase">Stage 2</span>
-                        <span class="text-sky-600 font-bold block">Query (SQL)</span>
-                        <p class="text-[10px] text-slate-500">Sales Agent Assigned</p>
-                    </div>
-                    <div class="p-3 rounded-xl bg-white border border-slate-200 text-xs space-y-1">
-                        <span class="text-slate-400 font-bold block text-[10px] uppercase">Stage 3</span>
-                        <span class="text-indigo-600 font-bold block">Docs Collection</span>
-                        <p class="text-[10px] text-slate-500">Share Certificates Audit</p>
-                    </div>
-                    <div class="p-3 rounded-xl bg-white border border-slate-200 text-xs space-y-1">
-                        <span class="text-slate-400 font-bold block text-[10px] uppercase">Stage 4</span>
-                        <span class="text-indigo-600 font-bold block">Valuation Audit</span>
-                        <p class="text-[10px] text-slate-500">Valuation Dept Review</p>
-                    </div>
-                    <div class="p-3 rounded-xl bg-white border border-slate-200 text-xs space-y-1">
-                        <span class="text-slate-400 font-bold block text-[10px] uppercase">Stage 5</span>
-                        <span class="text-amber-600 font-bold block">Feasible Case</span>
-                        <p class="text-[10px] text-slate-500">Viability Confirmed</p>
-                    </div>
-                    <div class="p-3 rounded-xl bg-white border border-slate-200 text-xs space-y-1">
-                        <span class="text-slate-400 font-bold block text-[10px] uppercase">Stage 6</span>
-                        <span class="text-amber-600 font-bold block">Proposal & KYC</span>
-                        <p class="text-[10px] text-slate-500">Fee Agreement</p>
-                    </div>
-                    <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-300 text-xs space-y-1">
-                        <span class="text-emerald-700 font-bold block text-[10px] uppercase">Stage 7</span>
-                        <span class="text-emerald-700 font-bold block">Mandate Won</span>
-                        <p class="text-[10px] text-emerald-600">Advance Paid & Active Ops</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 3. GOOGLE ADS ENGINE -->
-        <section id="google-ads" class="card-base p-6 sm:p-10 space-y-8">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5">
-                <div>
-                    <div class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-md bg-sky-50 text-sky-700 text-xs font-bold mb-1.5 border border-sky-100">
-                        <i data-lucide="target" class="w-3.5 h-3.5"></i>
-                        <span>Paid Search & P-Max Scaling</span>
-                    </div>
-                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Google Ads Engine Performance</h2>
-                </div>
-                <div class="text-left sm:text-right">
-                    <span class="text-xs text-slate-500 block">Total 365d Account Spend</span>
-                    <span class="text-xl font-extrabold text-slate-900">₹504,447.37</span>
-                </div>
-            </div>
-
-            <!-- Stats Bar -->
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center">
-                    <span class="text-xs text-slate-500 font-medium">365d Conversions</span>
-                    <div class="text-2xl font-extrabold text-sky-600 font-display mt-0.5">5,599</div>
-                    <span class="text-[11px] text-emerald-600 font-semibold">+514 YoY Surge</span>
-                </div>
-                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center">
-                    <span class="text-xs text-slate-500 font-medium">Account Cost / Conv.</span>
-                    <div class="text-2xl font-extrabold text-emerald-600 font-display mt-0.5">₹90.10</div>
-                    <span class="text-[11px] text-slate-500">Blended Across Search & PMax</span>
-                </div>
-                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center">
-                    <span class="text-xs text-slate-500 font-medium">Total Account Clicks</span>
-                    <div class="text-2xl font-extrabold text-slate-900 font-display mt-0.5">70,707</div>
-                    <span class="text-[11px] text-slate-500">Avg. CPC: ₹7.13</span>
-                </div>
-                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center">
-                    <span class="text-xs text-slate-500 font-medium">High Search CTR</span>
-                    <div class="text-2xl font-extrabold text-indigo-600 font-display mt-0.5">10.58%</div>
-                    <span class="text-[11px] text-indigo-700">668.2K Impressions</span>
-                </div>
-            </div>
-
-            <!-- Chart & Split Grid -->
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <!-- Line Chart -->
-                <div class="lg:col-span-2 bg-slate-50/70 p-5 rounded-2xl border border-slate-200">
-                    <div class="flex items-center justify-between mb-4">
-                        <h4 class="text-sm font-bold text-slate-800 flex items-center">
-                            <i data-lucide="line-chart" class="w-4 h-4 text-sky-600 mr-2"></i> Monthly Leads & Cost Per Lead (2024)
-                        </h4>
-                        <span class="text-xs text-slate-500 font-medium">Jan - Dec Actuals</span>
-                    </div>
-                    <div class="h-64 sm:h-72 w-full">
-                        <canvas id="googleAdsChart"></canvas>
-                    </div>
-                </div>
-
-                <!-- Campaign Split Box -->
-                <div class="bg-slate-50/70 p-5 rounded-2xl border border-slate-200 space-y-4">
-                    <h4 class="text-sm font-bold text-slate-800 flex items-center">
-                        <i data-lucide="pie-chart" class="w-4 h-4 text-indigo-600 mr-2"></i> Search vs. P-Max Mix
-                    </h4>
-                    
-                    <div class="space-y-3 text-xs">
-                        <div class="p-3.5 rounded-xl bg-white border border-slate-200 space-y-1.5 shadow-2xs">
-                            <div class="flex justify-between font-bold">
-                                <span class="text-sky-700">Performance Max (P-Max)</span>
-                                <span class="text-slate-900">2,971.86 Conv.</span>
-                            </div>
-                            <div class="flex justify-between text-slate-500 text-[11px]">
-                                <span>Spend: ₹118,010.43</span>
-                                <span class="text-emerald-600 font-bold">Cost/Conv: ₹39.71</span>
-                            </div>
-                            <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
-                                <div class="bg-sky-500 h-full rounded-full" style="width: 53%"></div>
-                            </div>
-                        </div>
-
-                        <div class="p-3.5 rounded-xl bg-white border border-slate-200 space-y-1.5 shadow-2xs">
-                            <div class="flex justify-between font-bold">
-                                <span class="text-indigo-700">High-Intent Search Campaigns</span>
-                                <span class="text-slate-900">2,627.14 Conv.</span>
-                            </div>
-                            <div class="flex justify-between text-slate-500 text-[11px]">
-                                <span>Spend: ₹386,436.94</span>
-                                <span class="text-slate-600 font-medium">Avg CPC: ₹20.56</span>
-                            </div>
-                            <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
-                                <div class="bg-indigo-500 h-full rounded-full" style="width: 47%"></div>
-                            </div>
-                        </div>
-
-                        <div class="p-3 rounded-xl bg-white border border-slate-200 text-slate-600 space-y-1">
-                            <span class="font-bold text-slate-900 text-xs block">Key Bidding Tactics:</span>
-                            <p class="text-[11px] leading-relaxed">Target CPA optimization with strict negative keyword filters for generic stock trading queries, capturing only recovery & dispute cases.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Detailed Monthly Google Ads Data Table -->
-            <div class="overflow-x-auto rounded-2xl border border-slate-200">
-                <table class="w-full text-xs text-left text-slate-700">
-                    <thead class="text-[11px] uppercase bg-slate-100 text-slate-600 border-b border-slate-200">
-                        <tr>
-                            <th class="px-4 py-3 font-bold">Month (2024)</th>
-                            <th class="px-4 py-3 font-bold">Leads Generated</th>
-                            <th class="px-4 py-3 font-bold">Clicks</th>
-                            <th class="px-4 py-3 font-bold">Impressions</th>
-                            <th class="px-4 py-3 font-bold">Cost Per Lead (CPL)</th>
-                            <th class="px-4 py-3 font-bold">Total Spend</th>
-                            <th class="px-4 py-3 font-bold">Efficiency Status</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-slate-100 bg-white">
-                        <tr class="hover:bg-slate-50/80">
-                            <td class="px-4 py-2.5 font-semibold text-slate-900">January</td>
-                            <td class="px-4 py-2.5 font-bold text-sky-600">442</td>
-                            <td class="px-4 py-2.5">3,990</td>
-                            <td class="px-4 py-2.5">113,000</td>
-                            <td class="px-4 py-2.5 font-bold text-emerald-600">₹48.98</td>
-                            <td class="px-4 py-2.5">₹21,700.00</td>
-                            <td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-100 text-emerald-800">Top Tier Efficiency</span></td>
-                        </tr>
-                        <tr class="hover:bg-slate-50/80">
-                            <td class="px-4 py-2.5 font-semibold text-slate-900">February</td>
-                            <td class="px-4 py-2.5 font-bold text-sky-600">403</td>
-                            <td class="px-4 py-2.5">4,920</td>
-                            <td class="px-4 py-2.5">136,000</td>
-                            <td class="px-4 py-2.5 font-bold text-emerald-600">₹53.48</td>
-                            <td class="px-4 py-2.5">₹21,600.00</td>
-                            <td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-100 text-emerald-800">Top Tier Efficiency</span></td>
-                        </tr>
-                        <tr class="hover:bg-slate-50/80">
-                            <td class="px-4 py-2.5 font-semibold text-slate-900">March</td>
-                            <td class="px-4 py-2.5 font-bold text-sky-600">497</td>
-                            <td class="px-4 py-2.5">3,820</td>
-                            <td class="px-4 py-2.5">117,000</td>
-                            <td class="px-4 py-2.5 font-bold text-emerald-600">₹56.42</td>
-                            <td class="px-4 py-2.5">₹28,000.00</td>
-                            <td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-100 text-emerald-800">Volume Peak</span></td>
-                        </tr>
-                        <tr class="hover:bg-slate-50/80">
-                            <td class="px-4 py-2.5 font-semibold text-slate-900">May</td>
-                            <td class="px-4 py-2.5 font-bold text-sky-600">338</td>
-                            <td class="px-4 py-2.5">4,870</td>
-                            <td class="px-4 py-2.5">175,000</td>
-                            <td class="px-4 py-2.5 font-bold text-emerald-600">₹56.43</td>
-                            <td class="px-4 py-2.5">₹19,100.00</td>
-                            <td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-100 text-emerald-800">Highly Efficient</span></td>
-                        </tr>
-                        <tr class="hover:bg-slate-50/80">
-                            <td class="px-4 py-2.5 font-semibold text-slate-900">August</td>
-                            <td class="px-4 py-2.5 font-bold text-sky-600">320</td>
-                            <td class="px-4 py-2.5">4,840</td>
-                            <td class="px-4 py-2.5">99,300</td>
-                            <td class="px-4 py-2.5 font-bold text-emerald-600">₹62.51</td>
-                            <td class="px-4 py-2.5">₹20,000.00</td>
-                            <td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-100 text-emerald-800">Optimal Scale</span></td>
-                        </tr>
-                        <tr class="hover:bg-slate-50/80">
-                            <td class="px-4 py-2.5 font-semibold text-slate-900">September</td>
-                            <td class="px-4 py-2.5 font-bold text-sky-600">383</td>
-                            <td class="px-4 py-2.5">5,040</td>
-                            <td class="px-4 py-2.5">79,700</td>
-                            <td class="px-4 py-2.5 font-bold text-sky-700">₹82.87</td>
-                            <td class="px-4 py-2.5">₹31,700.00</td>
-                            <td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-sky-100 text-sky-800">Target Met</span></td>
-                        </tr>
-                        <tr class="hover:bg-slate-50/80">
-                            <td class="px-4 py-2.5 font-semibold text-slate-900">October - December</td>
-                            <td class="px-4 py-2.5 font-bold text-sky-600">762</td>
-                            <td class="px-4 py-2.5">13,040</td>
-                            <td class="px-4 py-2.5">215,400</td>
-                            <td class="px-4 py-2.5 font-medium text-slate-600">₹112.33</td>
-                            <td class="px-4 py-2.5">₹85,500.00</td>
-                            <td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-indigo-100 text-indigo-800">P-Max Scaling</span></td>
-                        </tr>
-                        <tr class="bg-slate-100/90 font-bold text-slate-900 border-t-2 border-slate-300">
-                            <td class="px-4 py-3">2024 TOTAL ACTUALS</td>
-                            <td class="px-4 py-3 text-sky-700 text-sm">3,495 Leads</td>
-                            <td class="px-4 py-3">45,263</td>
-                            <td class="px-4 py-3">1,048,400</td>
-                            <td class="px-4 py-3 text-emerald-700 text-sm">₹84.03</td>
-                            <td class="px-4 py-3">₹293,700.00</td>
-                            <td class="px-4 py-3"><span class="px-2.5 py-0.5 rounded-full text-xs bg-emerald-600 text-white font-bold">100% KPI Delivered</span></td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </section>
-
-        <!-- 4. META ADS, SOCIAL & EMAIL MARKETING -->
-        <section id="meta-ads" class="card-base p-6 sm:p-10 space-y-8">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5">
-                <div>
-                    <div class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-xs font-bold mb-1.5 border border-indigo-100">
-                        <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
-                        <span>Paid Social, Viral Reach & Email Outreach</span>
-                    </div>
-                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Meta Ads, Social & Email Engine</h2>
-                </div>
-            </div>
-
-            <!-- 4 Quick Stats -->
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center">
-                    <span class="text-xs text-slate-500 font-medium">Meta Direct Leads</span>
-                    <div class="text-2xl font-extrabold text-indigo-600 font-display mt-0.5">989</div>
-                    <span class="text-[11px] text-emerald-600 font-semibold">Avg CPL: ₹99.24</span>
-                </div>
-                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center">
-                    <span class="text-xs text-slate-500 font-medium">Followers Acquired</span>
-                    <div class="text-2xl font-extrabold text-amber-600 font-display mt-0.5">7,856</div>
-                    <span class="text-[11px] text-amber-700 font-semibold">Cost / Follower: ₹1.62</span>
-                </div>
-                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center">
-                    <span class="text-xs text-slate-500 font-medium">Facebook Video Views</span>
-                    <div class="text-2xl font-extrabold text-slate-900 font-display mt-0.5">847,568</div>
-                    <span class="text-[11px] text-slate-500">18,251 Page Visits</span>
-                </div>
-                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center">
-                    <span class="text-xs text-slate-500 font-medium">Total Emails Sent</span>
-                    <div class="text-2xl font-extrabold text-emerald-600 font-display mt-0.5">176,787</div>
-                    <span class="text-[11px] text-emerald-700 font-semibold">20,756 Opens (11.74%)</span>
-                </div>
-            </div>
-
-            <!-- Dual Tables: Lead Gen & Brand Awareness -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <!-- Meta Lead Gen -->
-                <div class="space-y-3">
-                    <h4 class="text-sm font-bold text-slate-800 flex items-center">
-                        <i data-lucide="user-plus" class="w-4 h-4 text-indigo-600 mr-2"></i> Meta Lead Generation Campaigns
-                    </h4>
-                    <div class="overflow-x-auto rounded-2xl border border-slate-200">
-                        <table class="w-full text-xs text-left text-slate-700">
-                            <thead class="text-[10px] uppercase bg-slate-100 text-slate-600 border-b border-slate-200">
-                                <tr>
-                                    <th class="px-3 py-2.5 font-bold">Month (2024)</th>
-                                    <th class="px-3 py-2.5 font-bold">Leads</th>
-                                    <th class="px-3 py-2.5 font-bold">Reach</th>
-                                    <th class="px-3 py-2.5 font-bold">CPL</th>
-                                    <th class="px-3 py-2.5 font-bold">Spend</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-slate-100 bg-white">
-                                <tr>
-                                    <td class="px-3 py-2 font-medium text-slate-900">June</td>
-                                    <td class="px-3 py-2 font-bold text-indigo-600">95</td>
-                                    <td class="px-3 py-2">17,372</td>
-                                    <td class="px-3 py-2 font-bold text-emerald-600">₹80.00</td>
-                                    <td class="px-3 py-2">₹7,616.00</td>
-                                </tr>
-                                <tr>
-                                    <td class="px-3 py-2 font-medium text-slate-900">July</td>
-                                    <td class="px-3 py-2 font-bold text-indigo-600">127</td>
-                                    <td class="px-3 py-2">44,863</td>
-                                    <td class="px-3 py-2">₹104.47</td>
-                                    <td class="px-3 py-2">₹13,267.78</td>
-                                </tr>
-                                <tr>
-                                    <td class="px-3 py-2 font-medium text-slate-900">August</td>
-                                    <td class="px-3 py-2 font-bold text-indigo-600">140</td>
-                                    <td class="px-3 py-2">52,706</td>
-                                    <td class="px-3 py-2 font-bold text-emerald-600">₹77.96</td>
-                                    <td class="px-3 py-2">₹10,914.92</td>
-                                </tr>
-                                <tr>
-                                    <td class="px-3 py-2 font-medium text-slate-900">September</td>
-                                    <td class="px-3 py-2 font-bold text-indigo-600">136</td>
-                                    <td class="px-3 py-2">69,797</td>
-                                    <td class="px-3 py-2">₹94.26</td>
-                                    <td class="px-3 py-2">₹12,819.82</td>
-                                </tr>
-                                <tr>
-                                    <td class="px-3 py-2 font-medium text-slate-900">October</td>
-                                    <td class="px-3 py-2 font-bold text-indigo-600">118</td>
-                                    <td class="px-3 py-2">66,554</td>
-                                    <td class="px-3 py-2">₹139.74</td>
-                                    <td class="px-3 py-2">₹16,489.43</td>
-                                </tr>
-                                <tr>
-                                    <td class="px-3 py-2 font-medium text-slate-900">November</td>
-                                    <td class="px-3 py-2 font-bold text-indigo-600">145</td>
-                                    <td class="px-3 py-2">42,724</td>
-                                    <td class="px-3 py-2">₹103.36</td>
-                                    <td class="px-3 py-2">₹14,987.78</td>
-                                </tr>
-                                <tr>
-                                    <td class="px-3 py-2 font-medium text-slate-900">December</td>
-                                    <td class="px-3 py-2 font-bold text-indigo-600">228</td>
-                                    <td class="px-3 py-2">72,871</td>
-                                    <td class="px-3 py-2 font-bold text-emerald-600">₹94.90</td>
-                                    <td class="px-3 py-2">₹21,655.80</td>
-                                </tr>
-                                <tr class="bg-slate-100 font-bold text-slate-900">
-                                    <td class="px-3 py-2.5">Total</td>
-                                    <td class="px-3 py-2.5 text-indigo-700">989</td>
-                                    <td class="px-3 py-2.5">366,887</td>
-                                    <td class="px-3 py-2.5 text-emerald-700">₹99.24</td>
-                                    <td class="px-3 py-2.5">₹97,751.53</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <!-- Brand Awareness Growth -->
-                <div class="space-y-3">
-                    <h4 class="text-sm font-bold text-slate-800 flex items-center">
-                        <i data-lucide="award" class="w-4 h-4 text-amber-600 mr-2"></i> Brand Awareness & Follower Scaling
-                    </h4>
-                    <div class="overflow-x-auto rounded-2xl border border-slate-200">
-                        <table class="w-full text-xs text-left text-slate-700">
-                            <thead class="text-[10px] uppercase bg-slate-100 text-slate-600 border-b border-slate-200">
-                                <tr>
-                                    <th class="px-3 py-2.5 font-bold">Month (2024)</th>
-                                    <th class="px-3 py-2.5 font-bold">Followers</th>
-                                    <th class="px-3 py-2.5 font-bold">Impressions</th>
-                                    <th class="px-3 py-2.5 font-bold">Cost / Follower</th>
-                                    <th class="px-3 py-2.5 font-bold">Spend</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-slate-100 bg-white">
-                                <tr>
-                                    <td class="px-3 py-2 font-medium text-slate-900">July</td>
-                                    <td class="px-3 py-2 font-bold text-amber-600">445</td>
-                                    <td class="px-3 py-2">5,891</td>
-                                    <td class="px-3 py-2">₹3.23</td>
-                                    <td class="px-3 py-2">₹1,437.00</td>
-                                </tr>
-                                <tr>
-                                    <td class="px-3 py-2 font-medium text-slate-900">August</td>
-                                    <td class="px-3 py-2 font-bold text-amber-600">570</td>
-                                    <td class="px-3 py-2">25,294</td>
-                                    <td class="px-3 py-2">₹3.65</td>
-                                    <td class="px-3 py-2">₹2,078.30</td>
-                                </tr>
-                                <tr>
-                                    <td class="px-3 py-2 font-medium text-slate-900">September</td>
-                                    <td class="px-3 py-2 font-bold text-amber-600">1,054</td>
-                                    <td class="px-3 py-2">104,457</td>
-                                    <td class="px-3 py-2 font-bold text-emerald-600">₹1.95</td>
-                                    <td class="px-3 py-2">₹2,059.26</td>
-                                </tr>
-                                <tr>
-                                    <td class="px-3 py-2 font-medium text-slate-900">October</td>
-                                    <td class="px-3 py-2 font-bold text-amber-600">1,845</td>
-                                    <td class="px-3 py-2">75,307</td>
-                                    <td class="px-3 py-2 font-bold text-emerald-600">₹1.32</td>
-                                    <td class="px-3 py-2">₹2,442.69</td>
-                                </tr>
-                                <tr>
-                                    <td class="px-3 py-2 font-medium text-slate-900">November</td>
-                                    <td class="px-3 py-2 font-bold text-amber-600">1,768</td>
-                                    <td class="px-3 py-2">57,596</td>
-                                    <td class="px-3 py-2 font-bold text-emerald-600">₹1.20</td>
-                                    <td class="px-3 py-2">₹2,114.13</td>
-                                </tr>
-                                <tr>
-                                    <td class="px-3 py-2 font-medium text-slate-900">December</td>
-                                    <td class="px-3 py-2 font-bold text-amber-600">2,174</td>
-                                    <td class="px-3 py-2">82,089</td>
-                                    <td class="px-3 py-2 font-bold text-emerald-600">₹1.19</td>
-                                    <td class="px-3 py-2">₹2,582.40</td>
-                                </tr>
-                                <tr class="bg-slate-100 font-bold text-slate-900">
-                                    <td class="px-3 py-2.5">Total</td>
-                                    <td class="px-3 py-2.5 text-amber-700">7,856</td>
-                                    <td class="px-3 py-2.5">350,634</td>
-                                    <td class="px-3 py-2.5 text-emerald-700">₹1.62</td>
-                                    <td class="px-3 py-2.5">₹12,713.78</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 5. SEO & GA4 ORGANIC DOMINANCE -->
-        <section id="seo-traffic" class="card-base p-6 sm:p-10 space-y-8">
+        <!-- 2. PAID MEDIA 4X SCALE & CPL COMPRESSION -->
+        <section id="paid-media" class="card-base p-6 sm:p-10 space-y-8">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5">
                 <div>
                     <div class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-xs font-bold mb-1.5 border border-emerald-100">
                         <i data-lucide="trending-up" class="w-3.5 h-3.5"></i>
-                        <span>Search Engine Optimization & GA4 Analytics</span>
+                        <span>The 4x Scale & Efficiency Flywheel</span>
                     </div>
-                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Organic Traffic Growth & #1 SERP Dominance</h2>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">13-Month Paid Media Scale vs. CPL Compression</h2>
+                </div>
+                <span class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">
+                    12,655 Paid Leads • ₹11,17,331 Spend • ₹88.29 Blended CPL
+                </span>
+            </div>
+
+            <!-- Chart: Monthly Paid Leads vs Blended CPL -->
+            <div class="bg-slate-50/70 p-5 rounded-2xl border border-slate-200">
+                <h4 class="text-sm font-bold text-slate-800 mb-4 flex items-center">
+                    <i data-lucide="bar-chart-2" class="w-4 h-4 text-sky-600 mr-2"></i> Monthly Paid Leads (Google + Meta) vs. Blended CPL (₹)
+                </h4>
+                <div class="h-72 w-full">
+                    <canvas id="paidScaleChart"></canvas>
                 </div>
             </div>
 
-            <!-- SEO Metric Highlights -->
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center">
-                    <span class="text-xs text-slate-500 font-medium">GSC Total Clicks</span>
-                    <div class="text-2xl font-extrabold text-emerald-600 font-display mt-0.5">41.2K</div>
-                    <span class="text-[11px] text-emerald-700 font-semibold">+120.3% from 18.7K</span>
-                </div>
-                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center">
-                    <span class="text-xs text-slate-500 font-medium">GSC Impressions</span>
-                    <div class="text-2xl font-extrabold text-sky-600 font-display mt-0.5">604K</div>
-                    <span class="text-[11px] text-sky-700 font-semibold">+114.9% from 281K</span>
-                </div>
-                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center">
-                    <span class="text-xs text-slate-500 font-medium">GA4 Organic Users</span>
-                    <div class="text-2xl font-extrabold text-indigo-600 font-display mt-0.5">32,301</div>
-                    <span class="text-[11px] text-indigo-700 font-semibold">+78.3% User Surge</span>
-                </div>
-                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center">
-                    <span class="text-xs text-slate-500 font-medium">Top 10 SERP Keywords</span>
-                    <div class="text-2xl font-extrabold text-amber-600 font-display mt-0.5">20</div>
-                    <span class="text-[11px] text-amber-700 font-semibold">Tripled from 6 Keywords</span>
-                </div>
-            </div>
-
-            <!-- Charts Section -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <div class="bg-slate-50/70 p-5 rounded-2xl border border-slate-200">
-                    <h4 class="text-sm font-bold text-slate-800 mb-4 flex items-center">
-                        <i data-lucide="bar-chart-2" class="w-4 h-4 text-emerald-600 mr-2"></i> Keyword Ranking Progression in SERP
-                    </h4>
-                    <div class="h-64 w-full">
-                        <canvas id="seoKeywordsChart"></canvas>
-                    </div>
-                </div>
-
-                <div class="bg-slate-50/70 p-5 rounded-2xl border border-slate-200">
-                    <h4 class="text-sm font-bold text-slate-800 mb-4 flex items-center">
-                        <i data-lucide="pie-chart" class="w-4 h-4 text-sky-600 mr-2"></i> GA4 Traffic Channel Share (Users)
-                    </h4>
-                    <div class="h-64 w-full">
-                        <canvas id="trafficChannelChart"></canvas>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Keyword Ranking Table -->
+            <!-- Full 13-Month Paid Media Table -->
             <div class="space-y-3">
-                <div class="flex items-center justify-between">
-                    <h4 class="text-sm font-bold text-slate-800 flex items-center">
-                        <i data-lucide="trophy" class="w-4 h-4 text-amber-600 mr-2"></i> High-Intent Commercial Keyword Ranking Matrix
-                    </h4>
-                    <span class="text-xs text-slate-500 font-medium">Audited Across 12-Month SEO Roadmap</span>
-                </div>
-
-                <div class="overflow-x-auto rounded-2xl border border-slate-200 max-h-96">
+                <h4 class="text-sm font-bold text-slate-800 flex items-center">
+                    <i data-lucide="table" class="w-4 h-4 text-emerald-600 mr-2"></i> Audited 13-Month Google & Meta Paid Media Breakdown
+                </h4>
+                <div class="overflow-x-auto rounded-2xl border border-slate-200">
                     <table class="w-full text-xs text-left text-slate-700">
-                        <thead class="text-[11px] uppercase bg-slate-100 sticky top-0 text-slate-600 border-b border-slate-200 z-10">
+                        <thead class="text-[11px] uppercase bg-slate-100 text-slate-600 border-b border-slate-200">
                             <tr>
-                                <th class="px-4 py-3 font-bold">Target Search Query</th>
-                                <th class="px-4 py-3 font-bold">Initial Baseline</th>
-                                <th class="px-4 py-3 font-bold">Month 3</th>
-                                <th class="px-4 py-3 font-bold">Month 6</th>
-                                <th class="px-4 py-3 font-bold">Best Achieved Rank</th>
-                                <th class="px-4 py-3 font-bold">Impact Status</th>
+                                <th class="px-3 py-3 font-bold">Month</th>
+                                <th class="px-3 py-3 font-bold">Google Leads</th>
+                                <th class="px-3 py-3 font-bold">Google Spend</th>
+                                <th class="px-3 py-3 font-bold">Google CPL</th>
+                                <th class="px-3 py-3 font-bold">Meta Leads</th>
+                                <th class="px-3 py-3 font-bold">Meta Spend</th>
+                                <th class="px-3 py-3 font-bold">Meta CPL</th>
+                                <th class="px-3 py-3 font-bold">Total Paid Leads</th>
+                                <th class="px-3 py-3 font-bold">Total Spend</th>
+                                <th class="px-3 py-3 font-bold">Blended CPL</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-slate-100 bg-white">
-                            <tr class="hover:bg-slate-50/80">
-                                <td class="px-4 py-2.5 font-semibold text-slate-900">share recovery firm in Delhi</td>
-                                <td class="px-4 py-2.5">#1</td>
-                                <td class="px-4 py-2.5">#1</td>
-                                <td class="px-4 py-2.5">#1</td>
-                                <td class="px-4 py-2.5 font-extrabold text-amber-600">#1 (Dominated)</td>
-                                <td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-100 text-emerald-800">Maintained #1</span></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50/80">
-                                <td class="px-4 py-2.5 font-semibold text-slate-900">shares recovery services</td>
-                                <td class="px-4 py-2.5">#2</td>
-                                <td class="px-4 py-2.5">#1</td>
-                                <td class="px-4 py-2.5">#1</td>
-                                <td class="px-4 py-2.5 font-extrabold text-amber-600">#1</td>
-                                <td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-100 text-emerald-800">+1 Position</span></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50/80">
-                                <td class="px-4 py-2.5 font-semibold text-slate-900">fund recovery company</td>
-                                <td class="px-4 py-2.5 text-slate-400">#58</td>
-                                <td class="px-4 py-2.5 text-sky-600 font-medium">#8</td>
-                                <td class="px-4 py-2.5 text-sky-600 font-medium">#4</td>
-                                <td class="px-4 py-2.5 font-extrabold text-amber-600">#1</td>
-                                <td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-100 text-emerald-800">+57 Positions Jump</span></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50/80">
-                                <td class="px-4 py-2.5 font-semibold text-slate-900">how to find lost investments</td>
-                                <td class="px-4 py-2.5 text-slate-400">#38</td>
-                                <td class="px-4 py-2.5 text-sky-600 font-medium">#8</td>
-                                <td class="px-4 py-2.5 text-sky-600 font-medium">#2</td>
-                                <td class="px-4 py-2.5 font-extrabold text-amber-600">#1</td>
-                                <td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-100 text-emerald-800">+37 Positions Jump</span></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50/80">
-                                <td class="px-4 py-2.5 font-semibold text-slate-900">Lost funds recovery</td>
-                                <td class="px-4 py-2.5 text-slate-400">#66</td>
-                                <td class="px-4 py-2.5 text-sky-600 font-medium">#8</td>
-                                <td class="px-4 py-2.5 text-sky-600 font-medium">#4</td>
-                                <td class="px-4 py-2.5 font-extrabold text-amber-600">#1</td>
-                                <td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-100 text-emerald-800">+65 Positions Jump</span></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50/80">
-                                <td class="px-4 py-2.5 font-semibold text-slate-900">unclaimed investment</td>
-                                <td class="px-4 py-2.5 text-slate-400">#18</td>
-                                <td class="px-4 py-2.5 text-sky-600 font-medium">#10</td>
-                                <td class="px-4 py-2.5 text-sky-600 font-medium">#5</td>
-                                <td class="px-4 py-2.5 font-extrabold text-amber-600">#2</td>
-                                <td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-100 text-emerald-800">+16 Positions Jump</span></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50/80">
-                                <td class="px-4 py-2.5 font-semibold text-slate-900">unclaimed investments</td>
-                                <td class="px-4 py-2.5 text-slate-400">#35</td>
-                                <td class="px-4 py-2.5 text-sky-600 font-medium">#23</td>
-                                <td class="px-4 py-2.5 text-sky-600 font-medium">#5</td>
-                                <td class="px-4 py-2.5 font-extrabold text-amber-600">#1</td>
-                                <td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-100 text-emerald-800">+34 Positions Jump</span></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50/80">
-                                <td class="px-4 py-2.5 font-semibold text-slate-900">issue of duplicate share certificate</td>
-                                <td class="px-4 py-2.5 text-slate-400">#59</td>
-                                <td class="px-4 py-2.5 text-sky-600 font-medium">#46</td>
-                                <td class="px-4 py-2.5 text-sky-600 font-medium">#8</td>
-                                <td class="px-4 py-2.5 font-extrabold text-amber-600">#2</td>
-                                <td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-100 text-emerald-800">+57 Positions Jump</span></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50/80">
-                                <td class="px-4 py-2.5 font-semibold text-slate-900">unclaimed mutual funds</td>
-                                <td class="px-4 py-2.5 text-slate-400">#31</td>
-                                <td class="px-4 py-2.5 text-sky-600 font-medium">#32</td>
-                                <td class="px-4 py-2.5 text-sky-600 font-medium">#7</td>
-                                <td class="px-4 py-2.5 font-extrabold text-amber-600">#1</td>
-                                <td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-100 text-emerald-800">+30 Positions Jump</span></td>
+                            <tr class="hover:bg-slate-50/80"><td class="px-3 py-2 font-bold">Nov 2025</td><td class="px-3 py-2">208</td><td class="px-3 py-2">₹24,654</td><td class="px-3 py-2">₹118.53</td><td class="px-3 py-2">232</td><td class="px-3 py-2">₹37,486</td><td class="px-3 py-2">₹161.58</td><td class="px-3 py-2 font-bold">440</td><td class="px-3 py-2">₹62,140</td><td class="px-3 py-2">₹141.23</td></tr>
+                            <tr class="hover:bg-slate-50/80"><td class="px-3 py-2 font-bold">Dec 2025</td><td class="px-3 py-2">343</td><td class="px-3 py-2">₹42,421</td><td class="px-3 py-2">₹123.68</td><td class="px-3 py-2">180</td><td class="px-3 py-2">₹51,777</td><td class="px-3 py-2">₹287.65</td><td class="px-3 py-2 font-bold">523</td><td class="px-3 py-2">₹94,197</td><td class="px-3 py-2">₹180.11</td></tr>
+                            <tr class="hover:bg-slate-50/80"><td class="px-3 py-2 font-bold">Jan 2026</td><td class="px-3 py-2">380</td><td class="px-3 py-2">₹39,620</td><td class="px-3 py-2">₹104.26</td><td class="px-3 py-2">219</td><td class="px-3 py-2">₹39,920</td><td class="px-3 py-2">₹182.28</td><td class="px-3 py-2 font-bold">599</td><td class="px-3 py-2">₹79,540</td><td class="px-3 py-2">₹132.79</td></tr>
+                            <tr class="hover:bg-slate-50/80"><td class="px-3 py-2 font-bold">Feb 2026</td><td class="px-3 py-2">415</td><td class="px-3 py-2">₹45,293</td><td class="px-3 py-2">₹109.14</td><td class="px-3 py-2">143</td><td class="px-3 py-2">₹35,504</td><td class="px-3 py-2">₹248.28</td><td class="px-3 py-2 font-bold">558</td><td class="px-3 py-2">₹80,797</td><td class="px-3 py-2">₹144.80</td></tr>
+                            <tr class="hover:bg-slate-50/80"><td class="px-3 py-2 font-bold">Mar 2026</td><td class="px-3 py-2">328</td><td class="px-3 py-2">₹43,398</td><td class="px-3 py-2">₹132.31</td><td class="px-3 py-2">333</td><td class="px-3 py-2">₹37,561</td><td class="px-3 py-2 font-semibold text-emerald-600">₹112.80</td><td class="px-3 py-2 font-bold">661</td><td class="px-3 py-2">₹80,959</td><td class="px-3 py-2">₹122.48</td></tr>
+                            <tr class="hover:bg-slate-50/80"><td class="px-3 py-2 font-bold">Apr 2026</td><td class="px-3 py-2">469</td><td class="px-3 py-2">₹57,122</td><td class="px-3 py-2">₹121.80</td><td class="px-3 py-2 font-semibold">525</td><td class="px-3 py-2">₹50,894</td><td class="px-3 py-2 font-semibold text-emerald-600">₹96.94</td><td class="px-3 py-2 font-bold text-sky-600">994</td><td class="px-3 py-2">₹1,08,016</td><td class="px-3 py-2 font-semibold">₹108.67</td></tr>
+                            <tr class="hover:bg-slate-50/80"><td class="px-3 py-2 font-bold">May 2026</td><td class="px-3 py-2">437</td><td class="px-3 py-2">₹48,761</td><td class="px-3 py-2">₹111.58</td><td class="px-3 py-2 font-semibold">531</td><td class="px-3 py-2">₹52,159</td><td class="px-3 py-2 font-semibold text-emerald-600">₹98.23</td><td class="px-3 py-2 font-bold text-sky-600">968</td><td class="px-3 py-2">₹1,00,920</td><td class="px-3 py-2 font-semibold">₹104.26</td></tr>
+                            <tr class="hover:bg-slate-50/80"><td class="px-3 py-2 font-bold">Jun 2026</td><td class="px-3 py-2 font-bold text-sky-600">638</td><td class="px-3 py-2">₹52,578</td><td class="px-3 py-2 font-semibold text-emerald-600">₹82.41</td><td class="px-3 py-2 font-semibold">578</td><td class="px-3 py-2">₹48,006</td><td class="px-3 py-2 font-semibold text-emerald-600">₹83.06</td><td class="px-3 py-2 font-bold text-emerald-600">1,216</td><td class="px-3 py-2">₹1,00,584</td><td class="px-3 py-2 font-bold text-emerald-600">₹82.72</td></tr>
+                            <tr class="bg-emerald-50/40 hover:bg-emerald-50/70"><td class="px-3 py-2 font-bold">Jul 2026</td><td class="px-3 py-2 font-extrabold text-sky-700">775 Peak</td><td class="px-3 py-2">₹45,299</td><td class="px-3 py-2 font-extrabold text-emerald-700">₹58.45 Low</td><td class="px-3 py-2 font-bold">741</td><td class="px-3 py-2">₹38,049</td><td class="px-3 py-2 font-bold text-emerald-600">₹51.35</td><td class="px-3 py-2 font-extrabold text-emerald-700">1,516</td><td class="px-3 py-2">₹83,348</td><td class="px-3 py-2 font-extrabold text-emerald-700">₹54.98 Low</td></tr>
+                            <tr class="hover:bg-slate-50/80"><td class="px-3 py-2 font-bold">Aug 2026</td><td class="px-3 py-2">482</td><td class="px-3 py-2">₹35,945</td><td class="px-3 py-2 font-semibold text-emerald-600">₹74.57</td><td class="px-3 py-2">524</td><td class="px-3 py-2">₹27,786</td><td class="px-3 py-2 font-bold text-emerald-600">₹53.03</td><td class="px-3 py-2 font-bold">1,006</td><td class="px-3 py-2">₹63,731</td><td class="px-3 py-2 font-bold text-emerald-600">₹63.35</td></tr>
+                            <tr class="hover:bg-slate-50/80"><td class="px-3 py-2 font-bold">Sep 2026</td><td class="px-3 py-2 font-bold">624</td><td class="px-3 py-2">₹43,366</td><td class="px-3 py-2 font-semibold text-emerald-600">₹69.50</td><td class="px-3 py-2 font-bold text-purple-600">856</td><td class="px-3 py-2">₹43,304</td><td class="px-3 py-2 font-bold text-emerald-600">₹50.59</td><td class="px-3 py-2 font-extrabold text-emerald-600">1,480</td><td class="px-3 py-2">₹86,670</td><td class="px-3 py-2 font-bold text-emerald-600">₹58.56</td></tr>
+                            <tr class="bg-sky-50/40 hover:bg-sky-50/70"><td class="px-3 py-2 font-bold">Oct 2026</td><td class="px-3 py-2 font-bold">673</td><td class="px-3 py-2">₹60,855</td><td class="px-3 py-2 font-semibold">₹90.42</td><td class="px-3 py-2 font-extrabold text-purple-700">1,016 Peak</td><td class="px-3 py-2">₹33,261</td><td class="px-3 py-2 font-extrabold text-emerald-700">₹32.74 Low</td><td class="px-3 py-2 font-extrabold text-sky-700">1,689 Peak</td><td class="px-3 py-2">₹94,116</td><td class="px-3 py-2 font-extrabold text-emerald-700">₹55.72</td></tr>
+                            <tr class="hover:bg-slate-50/80"><td class="px-3 py-2 font-bold">Nov 2026 (to 23rd)</td><td class="px-3 py-2">391</td><td class="px-3 py-2">₹53,665</td><td class="px-3 py-2">₹137.25</td><td class="px-3 py-2 font-bold">614</td><td class="px-3 py-2">₹28,648</td><td class="px-3 py-2 font-bold text-emerald-600">₹46.66</td><td class="px-3 py-2 font-bold">1,005</td><td class="px-3 py-2">₹82,312</td><td class="px-3 py-2 font-semibold">₹81.90</td></tr>
+                            <tr class="bg-slate-100 font-bold text-slate-900 border-t-2 border-slate-300">
+                                <td class="px-3 py-3">13-MO TOTAL / AVG</td>
+                                <td class="px-3 py-3 text-sky-700">6,163</td>
+                                <td class="px-3 py-3">₹5,92,977</td>
+                                <td class="px-3 py-3 text-emerald-700">₹96.22</td>
+                                <td class="px-3 py-3 text-purple-700">6,492</td>
+                                <td class="px-3 py-3">₹5,24,354</td>
+                                <td class="px-3 py-3 text-emerald-700">₹80.77</td>
+                                <td class="px-3 py-3 text-emerald-700 font-extrabold">12,655 Leads</td>
+                                <td class="px-3 py-3">₹11,17,331</td>
+                                <td class="px-3 py-3 text-emerald-700 font-extrabold">₹88.29</td>
                             </tr>
                         </tbody>
                     </table>
@@ -1035,119 +401,164 @@
             </div>
         </section>
 
-        <!-- 6. CRM PIPELINE, SALES VELOCITY & REVENUE IMPACT -->
-        <section id="crm-pipeline" class="card-base p-6 sm:p-10 space-y-8">
+        <!-- 3. OMNICHANNEL CRM LEAD ENGINE (17,782 LEADS & 456 NRI) -->
+        <section id="lead-channels" class="card-base p-6 sm:p-10 space-y-8">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5">
                 <div>
-                    <div class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-md bg-amber-50 text-amber-700 text-xs font-bold mb-1.5 border border-amber-100">
-                        <i data-lucide="briefcase" class="w-3.5 h-3.5"></i>
-                        <span>Sales Pipeline Audit & Mandate Closures</span>
+                    <div class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-xs font-bold mb-1.5 border border-indigo-100">
+                        <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+                        <span>CRM Verified Lead Distribution</span>
                     </div>
-                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">CRM Sales Velocity & Pipeline Valuation</h2>
-                </div>
-                <div class="text-left sm:text-right">
-                    <span class="text-xs text-slate-500 block">Total Active Pipeline Valuation</span>
-                    <span class="text-xl font-extrabold text-amber-600">₹11,989 Lakhs (₹119.89 Cr)</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">17,782 Inbound Inquiries Across Channels & Services</h2>
                 </div>
             </div>
 
-            <!-- CRM 4 Key Stats -->
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center">
-                    <span class="text-xs text-slate-500 font-medium">Monthly Leads Assigned</span>
-                    <div class="text-2xl font-extrabold text-sky-600 font-display mt-0.5">1,882</div>
-                    <span class="text-[11px] text-sky-700 font-semibold">Peak Run-Rate (July 2026)</span>
-                </div>
-                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center">
-                    <span class="text-xs text-slate-500 font-medium">Feasible Cases Surge</span>
-                    <div class="text-2xl font-extrabold text-emerald-600 font-display mt-0.5">11 → 92</div>
-                    <span class="text-[11px] text-emerald-700 font-bold">+736% Growth (Apr - Jul)</span>
-                </div>
-                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center">
-                    <span class="text-xs text-slate-500 font-medium">Mandates Closed (4 Mo)</span>
-                    <div class="text-2xl font-extrabold text-amber-600 font-display mt-0.5">141</div>
-                    <span class="text-[11px] text-amber-700 font-medium">Avg 35+ Mandates/Mo</span>
-                </div>
-                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center">
-                    <span class="text-xs text-slate-500 font-medium">Active High-Value Cases</span>
-                    <div class="text-2xl font-extrabold text-slate-900 font-display mt-0.5">322</div>
-                    <span class="text-[11px] text-slate-500">₹37.2 Lakhs Avg Case Size</span>
-                </div>
-            </div>
-
-            <!-- Trajectory Chart -->
-            <div class="bg-slate-50/70 p-5 rounded-2xl border border-slate-200">
-                <div class="flex items-center justify-between mb-4">
-                    <h4 class="text-sm font-bold text-slate-800 flex items-center">
-                        <i data-lucide="trending-up" class="w-4 h-4 text-amber-600 mr-2"></i> CRM Feasible Qualified Cases & Mandates Closed Trajectory (2026)
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
+                <!-- Channel Doughnut Chart -->
+                <div class="bg-slate-50/70 p-5 rounded-2xl border border-slate-200">
+                    <h4 class="text-sm font-bold text-slate-800 mb-4 flex items-center">
+                        <i data-lucide="pie-chart" class="w-4 h-4 text-indigo-600 mr-2"></i> 17,782 Verified CRM Leads by Channel
                     </h4>
-                    <span class="text-xs text-slate-500 font-medium">April - July Audited Performance</span>
+                    <div class="h-64 w-full">
+                        <canvas id="crmChannelChart"></canvas>
+                    </div>
                 </div>
-                <div class="h-64 sm:h-72 w-full">
-                    <canvas id="crmChart"></canvas>
-                </div>
-            </div>
 
-            <!-- CRM Monthly Breakdown Table -->
-            <div class="overflow-x-auto rounded-2xl border border-slate-200">
-                <table class="w-full text-xs text-left text-slate-700">
-                    <thead class="text-[11px] uppercase bg-slate-100 text-slate-600 border-b border-slate-200">
-                        <tr>
-                            <th class="px-4 py-3 font-bold">CRM Metric / Parameter</th>
-                            <th class="px-4 py-3 font-bold text-center">April 2026</th>
-                            <th class="px-4 py-3 font-bold text-center">May 2026</th>
-                            <th class="px-4 py-3 font-bold text-center">June 2026</th>
-                            <th class="px-4 py-3 font-bold text-center">July 2026</th>
-                            <th class="px-4 py-3 font-bold text-right">Trend / Impact</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-slate-100 bg-white">
-                        <tr class="hover:bg-slate-50/80">
-                            <td class="px-4 py-2.5 font-semibold text-slate-900">Total Leads Assigned to Sales Agents</td>
-                            <td class="px-4 py-2.5 text-center">1,134</td>
-                            <td class="px-4 py-2.5 text-center">939</td>
-                            <td class="px-4 py-2.5 text-center">1,641</td>
-                            <td class="px-4 py-2.5 text-center font-bold text-sky-600">1,882</td>
-                            <td class="px-4 py-2.5 text-right text-emerald-600 font-bold">+65.9% Increase</td>
-                        </tr>
-                        <tr class="hover:bg-slate-50/80">
-                            <td class="px-4 py-2.5 font-semibold text-slate-900">Feasible Qualified Cases Identified</td>
-                            <td class="px-4 py-2.5 text-center">11</td>
-                            <td class="px-4 py-2.5 text-center">23</td>
-                            <td class="px-4 py-2.5 text-center">49</td>
-                            <td class="px-4 py-2.5 text-center font-bold text-emerald-600">92</td>
-                            <td class="px-4 py-2.5 text-right text-emerald-600 font-extrabold">+736% Surge</td>
-                        </tr>
-                        <tr class="hover:bg-slate-50/80">
-                            <td class="px-4 py-2.5 font-semibold text-slate-900">Total Mandates Closed (Won)</td>
-                            <td class="px-4 py-2.5 text-center font-bold text-slate-900">29</td>
-                            <td class="px-4 py-2.5 text-center font-bold text-slate-900">37</td>
-                            <td class="px-4 py-2.5 text-center font-bold text-slate-900">43</td>
-                            <td class="px-4 py-2.5 text-center font-bold text-amber-600">42</td>
-                            <td class="px-4 py-2.5 text-right text-amber-600 font-bold">141 Won (4 Months)</td>
-                        </tr>
-                        <tr class="hover:bg-slate-50/80">
-                            <td class="px-4 py-2.5 font-semibold text-slate-900">Active High-Value Pipeline Cases</td>
-                            <td class="px-4 py-2.5 text-center">322</td>
-                            <td class="px-4 py-2.5 text-center">322</td>
-                            <td class="px-4 py-2.5 text-center">322</td>
-                            <td class="px-4 py-2.5 text-center font-bold text-slate-900">322</td>
-                            <td class="px-4 py-2.5 text-right text-slate-500">High-Ticket Backlog</td>
-                        </tr>
-                        <tr class="bg-amber-50/80 font-bold text-slate-900 border-t-2 border-amber-200">
-                            <td class="px-4 py-3 text-slate-900">Confirmed Active Pipeline Valuation</td>
-                            <td class="px-4 py-3 text-center text-amber-700">₹119.89 Cr</td>
-                            <td class="px-4 py-3 text-center text-amber-700">₹119.89 Cr</td>
-                            <td class="px-4 py-3 text-center text-amber-700">₹119.89 Cr</td>
-                            <td class="px-4 py-3 text-center text-amber-700 font-extrabold">₹119.89 Cr</td>
-                            <td class="px-4 py-3 text-right text-emerald-700 font-extrabold">₹119,89,00,000 Pipeline</td>
-                        </tr>
-                    </tbody>
-                </table>
+                <!-- Top Service Categories Table -->
+                <div class="space-y-3">
+                    <h4 class="text-sm font-bold text-slate-800 flex items-center">
+                        <i data-lucide="briefcase" class="w-4 h-4 text-sky-600 mr-2"></i> Top Recovery Service Categories & NRI Demand
+                    </h4>
+                    <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                        <table class="w-full text-xs text-left text-slate-700">
+                            <thead class="text-[11px] uppercase bg-slate-100 text-slate-600 border-b border-slate-200">
+                                <tr>
+                                    <th class="px-3 py-2.5 font-bold">Service Vertical</th>
+                                    <th class="px-3 py-2.5 font-bold">Total Leads</th>
+                                    <th class="px-3 py-2.5 font-bold">Share %</th>
+                                    <th class="px-3 py-2.5 font-bold">NRI Leads</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 bg-white">
+                                <tr><td class="px-3 py-2 font-semibold">Supervisor / Direct Inbound</td><td class="px-3 py-2 font-bold">3,091</td><td class="px-3 py-2">17.38%</td><td class="px-3 py-2 font-bold text-emerald-600">114</td></tr>
+                                <tr><td class="px-3 py-2 font-semibold">Shares Recovery (General)</td><td class="px-3 py-2 font-bold">2,645</td><td class="px-3 py-2">14.87%</td><td class="px-3 py-2 font-bold text-emerald-600">42</td></tr>
+                                <tr><td class="px-3 py-2 font-semibold">IEPF Claim & Free Search</td><td class="px-3 py-2 font-bold">2,553</td><td class="px-3 py-2">14.36%</td><td class="px-3 py-2 font-bold text-emerald-600">45</td></tr>
+                                <tr><td class="px-3 py-2 font-semibold">Lost Shares (WhatsApp / Web)</td><td class="px-3 py-2 font-bold">2,474</td><td class="px-3 py-2">13.91%</td><td class="px-3 py-2">13</td></tr>
+                                <tr><td class="px-3 py-2 font-semibold">Physical Shares to Demat</td><td class="px-3 py-2 font-bold">1,974</td><td class="px-3 py-2">11.10%</td><td class="px-3 py-2">19</td></tr>
+                                <tr><td class="px-3 py-2 font-semibold">NRI Samadhan (Dedicated Desk)</td><td class="px-3 py-2 font-bold text-indigo-600">87</td><td class="px-3 py-2">0.49%</td><td class="px-3 py-2 font-extrabold text-indigo-700">87 (100%)</td></tr>
+                                <tr class="bg-slate-50 font-bold"><td class="px-3 py-2">All Other / General Enquiries</td><td class="px-3 py-2">4,958</td><td class="px-3 py-2">27.89%</td><td class="px-3 py-2 text-emerald-700">136</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
             </div>
         </section>
 
-        <!-- 7. VERIFIED PROOF GALLERY -->
+        <!-- 4. SEO DOMINATION, GA4 & SOCIAL MEDIA AUTHORITY -->
+        <section id="seo-ga4" class="card-base p-6 sm:p-10 space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+                <div>
+                    <div class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-md bg-sky-50 text-sky-700 text-xs font-bold mb-1.5 border border-sky-100">
+                        <i data-lucide="search" class="w-3.5 h-3.5"></i>
+                        <span>Organic Search, GA4 & Social Authority</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">3.09M GSC Impressions, 72 Page-1 Keywords & 1.9M Video Views</h2>
+                </div>
+            </div>
+
+            <!-- 4 Highlight Metrics -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center">
+                    <span class="text-xs text-slate-500 font-medium">Page-1 Google Rankings</span>
+                    <div class="text-2xl font-extrabold text-emerald-600 font-display mt-0.5">72 Keywords</div>
+                    <span class="text-[11px] text-emerald-700 font-semibold">Avg Position 7.1 • 44.1K Clicks</span>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center">
+                    <span class="text-xs text-slate-500 font-medium">Organic Search CVR</span>
+                    <div class="text-2xl font-extrabold text-sky-600 font-display mt-0.5">6.71%</div>
+                    <span class="text-[11px] text-sky-700 font-semibold">2,685 Organic Search Leads</span>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center">
+                    <span class="text-xs text-slate-500 font-medium">Facebook Video Views</span>
+                    <div class="text-2xl font-extrabold text-indigo-600 font-display mt-0.5">1.90M</div>
+                    <span class="text-[11px] text-indigo-700 font-semibold">444.3K Unique Viewers</span>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center">
+                    <span class="text-xs text-slate-500 font-medium">Instagram & YouTube</span>
+                    <div class="text-2xl font-extrabold text-purple-600 font-display mt-0.5">+103.7%</div>
+                    <span class="text-[11px] text-purple-700 font-semibold">443K IG + 96.7K YT Views</span>
+                </div>
+            </div>
+
+            <!-- GA4 Monthly Chart + Social Highlights -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="bg-slate-50/70 p-5 rounded-2xl border border-slate-200">
+                    <h4 class="text-sm font-bold text-slate-800 mb-4 flex items-center">
+                        <i data-lucide="activity" class="w-4 h-4 text-emerald-600 mr-2"></i> GA4 Monthly Total Users vs. Organic Leads
+                    </h4>
+                    <div class="h-64 w-full">
+                        <canvas id="ga4Chart"></canvas>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+                        <h4 class="text-sm font-bold text-slate-900 flex items-center">
+                            <i data-lucide="file-text" class="w-4 h-4 text-sky-600 mr-2"></i> Technical SEO & AEO Deliverables
+                        </h4>
+                        <ul class="space-y-1.5 text-xs text-slate-600">
+                            <li>• <strong>34 Authoritative Blogs Published:</strong> Covering IEPF-5 rules, physical-to-Demat conversion, and succession laws.</li>
+                            <li>• <strong>100% On-Page & Technical Hygiene:</strong> Canonical tags fixed, images compressed, XML sitemaps updated, AEO structured schema deployed for Google AI Overviews.</li>
+                            <li>• <strong>Branded Monopoly:</strong> <code>Share Samadhan</code> captures <strong>57.5% CTR</strong> (5,093 clicks), while <code>IEPF</code> queries generate 100K+ impressions.</li>
+                        </ul>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+                        <h4 class="text-sm font-bold text-slate-900 flex items-center">
+                            <i data-lucide="share-2" class="w-4 h-4 text-purple-600 mr-2"></i> Social Authority & Content Scale
+                        </h4>
+                        <ul class="space-y-1.5 text-xs text-slate-600">
+                            <li>• <strong>LinkedIn Executive Authority:</strong> <strong>73,883 impressions</strong>, 2,665 reactions, 4,292 executive followers.</li>
+                            <li>• <strong>YouTube Channel Growth:</strong> <strong>96,700 views</strong>, 698.2 watch hours, 3,058 subscribers; viral <em>IEPF Nodal Officers</em> Short hit 5.1K organic views.</li>
+                            <li>• <strong>135+ Creative Assets:</strong> Infographics, regulatory reels, and case study carousels driving +103.7% Instagram interaction growth.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. CRM PIPELINE VALUATION -->
+        <section id="crm-pipeline" class="card-base p-6 sm:p-10 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+                <div>
+                    <div class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-md bg-amber-50 text-amber-700 text-xs font-bold mb-1.5 border border-amber-100">
+                        <i data-lucide="indian-rupee" class="w-3.5 h-3.5"></i>
+                        <span>High-Ticket Asset Recovery Valuation</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">₹119.89 Cr Active CRM Pipeline & +736% Feasible Case Growth</h2>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                    <span class="text-xs font-semibold text-slate-500 uppercase">Total Active Pipeline</span>
+                    <div class="text-3xl font-extrabold text-emerald-600 font-display">₹119.89 Cr</div>
+                    <p class="text-xs text-slate-600">Verified recoverable equity, IEPF, and succession claim value in CRM desk.</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                    <span class="text-xs font-semibold text-slate-500 uppercase">Feasible Case Velocity</span>
+                    <div class="text-3xl font-extrabold text-sky-600 font-display">+736%</div>
+                    <p class="text-xs text-slate-600">Rapid growth in qualified feasible cases through high-intent search & WhatsApp qualification.</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                    <span class="text-xs font-semibold text-slate-500 uppercase">Cross-Border NRI Leads</span>
+                    <div class="text-3xl font-extrabold text-indigo-600 font-display">456 Leads</div>
+                    <p class="text-xs text-slate-600">High-margin NRI cases from USA, UK, UAE, and Singapore (137 via Google, 88 via Calls, 87 NRI Desk).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. VERIFIED PLATFORM PROOF GALLERY -->
         <section id="proof-gallery" class="card-base p-6 sm:p-10 space-y-8">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5">
                 <div>
@@ -1268,35 +679,35 @@
             </div>
         </section>
 
-        <!-- 8. STRATEGIC TAKEAWAYS -->
-        <section class="card-base p-8 sm:p-10 bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white space-y-6">
+        <!-- 7. STRATEGIC TAKEAWAYS -->
+        <section id="takeaways" class="card-base p-8 sm:p-10 bg-gradient-to-r from-slate-900 via-sky-950 to-slate-900 text-white space-y-6">
             <div class="flex items-center space-x-3">
-                <div class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center text-amber-400 border border-white/10">
+                <div class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center text-sky-400 border border-white/10">
                     <i data-lucide="award" class="w-6 h-6"></i>
                 </div>
                 <div>
-                    <h3 class="text-xl sm:text-2xl font-bold font-display">Executive Summary & Strategic Takeaways</h3>
-                    <p class="text-xs text-slate-300">Key drivers that unlocked exponential lead velocity and high-ticket pipeline scaling</p>
+                    <h3 class="text-xl sm:text-2xl font-bold font-display">Executive Summary: What Made Share Samadhan a Resounding Success</h3>
+                    <p class="text-xs text-slate-300">13-Month Compounding Growth Engine (Nov 2025 – Nov 2026)</p>
                 </div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-5 text-xs">
                 <div class="p-4 rounded-xl bg-white/5 border border-white/10 space-y-2">
-                    <span class="font-bold text-sky-400 text-sm block">1. Predictable Acquisition Unit Economics</span>
+                    <span class="font-bold text-emerald-400 text-sm block">1. 4x Paid Scale + 60% Lower CPL</span>
                     <p class="text-slate-300 leading-relaxed">
-                        By balancing Google Exact Search with low-cost Performance Max remarketing, Cost Per Lead was stabilized at <strong>₹84 – ₹90</strong>, enabling continuous budget scaling without diminishing returns.
+                        Achieved the rare reverse-cost flywheel: paid leads expanded from <strong>440 to 1,689 leads/month</strong> while blended CPL compressed from <strong>₹180.11 down to ₹54.98</strong>.
                     </p>
                 </div>
                 <div class="p-4 rounded-xl bg-white/5 border border-white/10 space-y-2">
-                    <span class="font-bold text-indigo-400 text-sm block">2. Organic High-Intent Search Moat</span>
+                    <span class="font-bold text-sky-400 text-sm block">2. Balanced 5-Channel Moat</span>
                     <p class="text-slate-300 leading-relaxed">
-                        Capturing #1 Google rankings across 20+ primary queries grew organic traffic by <strong>+78.3%</strong>, reducing blended acquisition costs and generating free continuous high-ticket inquiries.
+                        Zero single-channel dependency: <strong>Google Ads (6,113)</strong>, <strong>WhatsApp AI Bot (3,786)</strong>, <strong>Meta Ads (3,662)</strong>, <strong>Organic Search (2,685)</strong>, and <strong>Direct/Calls (2,196)</strong>.
                     </p>
                 </div>
                 <div class="p-4 rounded-xl bg-white/5 border border-white/10 space-y-2">
-                    <span class="font-bold text-amber-400 text-sm block">3. Direct Commercial Pipeline Realization</span>
+                    <span class="font-bold text-amber-400 text-sm block">3. Organic & NRI Authority</span>
                     <p class="text-slate-300 leading-relaxed">
-                        Lead quality filtering scaled feasible qualified cases from 11 in April to 92 in July (<strong>+736%</strong>), unlocking an audited CRM active pipeline value of <strong>₹119.89 Crore</strong>.
+                        <strong>72 Page-1 Google rankings</strong> and <strong>3.09M organic impressions</strong> power free high-intent leads alongside <strong>456 high-ticket NRI estate cases</strong>.
                     </p>
                 </div>
             </div>
@@ -1304,78 +715,59 @@
 
     </main>
 
-    <!-- Clean Footer -->
-    <footer class="mt-12 border-t border-slate-200 bg-white py-8 text-center text-xs text-slate-500 space-y-1.5">
-        <p class="font-semibold text-slate-700">Share Samadhan Ltd &bull; Confidential Client Case Study Portfolio</p>
-        <p class="text-slate-400">&copy; 2026 Performance Marketing & Digital Growth Portfolio. All Rights Reserved.</p>
-    </footer>
-
-    <!-- High-Resolution Lightbox Modal -->
-    <div id="lightbox-modal" class="fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-md hidden flex items-center justify-center p-4" onclick="closeLightbox()">
-        <div class="relative max-w-5xl w-full max-h-[90vh] flex flex-col items-center" onclick="event.stopPropagation()">
-            <div class="w-full flex justify-between items-center mb-2 px-1">
-                <h3 id="lightbox-title" class="text-sm font-bold text-white"></h3>
-                <button onclick="closeLightbox()" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-bold flex items-center space-x-1">
-                    <span>Close</span>
-                    <i data-lucide="x" class="w-4 h-4"></i>
-                </button>
-            </div>
-            <img id="lightbox-img" src="" alt="Proof Preview" class="max-w-full max-h-[80vh] rounded-xl border border-slate-700 shadow-2xl object-contain bg-white">
+    <!-- Lightbox Modal for Proof Screenshots -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-slate-900/90 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeLightbox()">
+        <div class="relative max-w-5xl w-full bg-white rounded-2xl p-3 shadow-2xl" onclick="event.stopPropagation()">
+            <button onclick="closeLightbox()" class="absolute -top-3 -right-3 w-9 h-9 rounded-full bg-slate-900 text-white flex items-center justify-center shadow-lg hover:bg-red-600 transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <img id="lightbox-img" src="" alt="Proof Preview" class="w-full max-h-[82vh] object-contain rounded-xl">
+            <p id="lightbox-caption" class="text-center text-xs font-semibold text-slate-700 mt-2"></p>
         </div>
     </div>
 
-    <!-- Scripts for Charts and Responsive Navigation -->
+    <footer class="mt-12 border-t border-slate-200 bg-white py-8 text-center text-xs text-slate-500 space-y-1.5">
+        <p class="font-semibold text-slate-700">Share Samadhan Limited (BSE SME: SHARESAM) &bull; Confidential Performance Marketing Case Study</p>
+        <p class="text-slate-400">&copy; 2026 Performance Marketing & Digital Growth Portfolio. All Rights Reserved.</p>
+    </footer>
+
     <script>
-        // Initialize Lucide Icons
         lucide.createIcons();
 
-        // Mobile Menu Toggle
         function toggleMobileMenu() {
-            const menu = document.getElementById('mobile-menu');
-            menu.classList.toggle('hidden');
+            document.getElementById('mobile-menu').classList.toggle('hidden');
         }
 
-        // Lightbox Functions
-        function openLightbox(src, title) {
-            const modal = document.getElementById('lightbox-modal');
-            const img = document.getElementById('lightbox-img');
-            const titleEl = document.getElementById('lightbox-title');
-            img.src = src;
-            titleEl.innerText = title;
-            modal.classList.remove('hidden');
-            lucide.createIcons();
+        function openLightbox(src, caption) {
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox-caption').textContent = caption || '';
+            document.getElementById('lightbox-modal').classList.remove('hidden');
         }
 
         function closeLightbox() {
             document.getElementById('lightbox-modal').classList.add('hidden');
         }
 
-        // Setup Chart.js Charts for Light Theme
         document.addEventListener('DOMContentLoaded', function() {
-            
-            // Chart 1: Google Ads Monthly Line Chart
-            const ctx1 = document.getElementById('googleAdsChart').getContext('2d');
-            new Chart(ctx1, {
-                type: 'line',
+            // Chart 1: Paid Media 13-Month Scale vs CPL Compression
+            new Chart(document.getElementById('paidScaleChart').getContext('2d'), {
+                type: 'bar',
                 data: {
-                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                    labels: ['Nov 25', 'Dec 25', 'Jan 26', 'Feb 26', 'Mar 26', 'Apr 26', 'May 26', 'Jun 26', 'Jul 26', 'Aug 26', 'Sep 26', 'Oct 26', 'Nov 26'],
                     datasets: [
                         {
-                            label: 'Leads Generated',
-                            data: [442, 403, 497, 152, 338, 110, 88, 320, 383, 249, 275, 238],
-                            borderColor: '#0284c7',
-                            backgroundColor: 'rgba(2, 132, 199, 0.1)',
-                            fill: true,
-                            tension: 0.3,
-                            yAxisID: 'y',
-                            pointRadius: 4,
-                            pointBackgroundColor: '#0284c7'
+                            label: 'Total Paid Leads',
+                            data: [440, 523, 599, 558, 661, 994, 968, 1216, 1516, 1006, 1480, 1689, 1005],
+                            backgroundColor: '#0284c7',
+                            borderRadius: 6,
+                            yAxisID: 'y'
                         },
                         {
-                            label: 'Cost Per Lead (₹)',
-                            data: [48.98, 53.48, 56.42, 102.0, 56.43, 125.0, 420.0, 62.51, 82.87, 118.0, 111.0, 108.0],
+                            type: 'line',
+                            label: 'Blended CPL (₹)',
+                            data: [141.23, 180.11, 132.79, 144.80, 122.48, 108.67, 104.26, 82.72, 54.98, 63.35, 58.56, 55.72, 81.90],
                             borderColor: '#059669',
-                            borderDash: [5, 5],
+                            borderWidth: 2.5,
                             tension: 0.3,
                             yAxisID: 'y1',
                             pointRadius: 4,
@@ -1387,65 +779,23 @@
                     responsive: true,
                     maintainAspectRatio: false,
                     interaction: { mode: 'index', intersect: false },
-                    plugins: {
-                        legend: { labels: { color: '#475569', font: { size: 11, weight: '600' } } }
-                    },
+                    plugins: { legend: { labels: { color: '#475569', font: { size: 11, weight: '600' } } } },
                     scales: {
                         x: { grid: { color: '#f1f5f9' }, ticks: { color: '#64748b', font: { size: 10 } } },
-                        y: {
-                            type: 'linear',
-                            display: true,
-                            position: 'left',
-                            title: { display: true, text: 'Leads', color: '#0284c7', font: { size: 10, weight: 'bold' } },
-                            grid: { color: '#f1f5f9' },
-                            ticks: { color: '#64748b', font: { size: 10 } }
-                        },
-                        y1: {
-                            type: 'linear',
-                            display: true,
-                            position: 'right',
-                            title: { display: true, text: 'CPL (₹)', color: '#059669', font: { size: 10, weight: 'bold' } },
-                            grid: { drawOnChartArea: false },
-                            ticks: { color: '#64748b', font: { size: 10 } }
-                        }
+                        y: { type: 'linear', position: 'left', title: { display: true, text: 'Paid Leads', color: '#0284c7', font: { size: 10, weight: 'bold' } }, grid: { color: '#f1f5f9' } },
+                        y1: { type: 'linear', position: 'right', title: { display: true, text: 'Blended CPL (₹)', color: '#059669', font: { size: 10, weight: 'bold' } }, grid: { drawOnChartArea: false } }
                     }
                 }
             });
 
-            // Chart 2: SEO Keyword Rank Distribution
-            const ctx2 = document.getElementById('seoKeywordsChart').getContext('2d');
-            new Chart(ctx2, {
-                type: 'bar',
-                data: {
-                    labels: ['Baseline (May 24)', 'Achieved (Dec 24)', '3M Target', '6M Target', '12M Target'],
-                    datasets: [
-                        { label: 'Top 1-10 Rank', data: [6, 20, 25, 40, 80], backgroundColor: '#059669' },
-                        { label: 'Top 11-20 Rank', data: [2, 8, 20, 50, 95], backgroundColor: '#0284c7' },
-                        { label: 'Top 21-50 Rank', data: [11, 3, 25, 50, 120], backgroundColor: '#6366f1' }
-                    ]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: { labels: { color: '#475569', font: { size: 10, weight: '600' } } }
-                    },
-                    scales: {
-                        x: { stacked: true, grid: { color: '#f1f5f9' }, ticks: { color: '#64748b', font: { size: 10 } } },
-                        y: { stacked: true, grid: { color: '#f1f5f9' }, ticks: { color: '#64748b', font: { size: 10 } } }
-                    }
-                }
-            });
-
-            // Chart 3: GA4 Traffic Distribution
-            const ctx3 = document.getElementById('trafficChannelChart').getContext('2d');
-            new Chart(ctx3, {
+            // Chart 2: CRM Channel Mix (17,782 Leads)
+            new Chart(document.getElementById('crmChannelChart').getContext('2d'), {
                 type: 'doughnut',
                 data: {
-                    labels: ['Organic Search (32.3K)', 'Direct Traffic (16.2K)', 'Paid Search/Social (21.9K)', 'Organic Social (906)', 'Email (542)'],
+                    labels: ['Google Ads (6,113)', 'WhatsApp Bot (3,786)', 'Meta Ads (3,662)', 'Supervisor / Calls (2,196)', 'Website & Organic (2,025)'],
                     datasets: [{
-                        data: [32301, 16226, 21900, 906, 542],
-                        backgroundColor: ['#059669', '#0284c7', '#6366f1', '#d97706', '#db2777'],
+                        data: [6113, 3786, 3662, 2196, 2025],
+                        backgroundColor: ['#0284c7', '#10b981', '#8b5cf6', '#f59e0b', '#6366f1'],
                         borderWidth: 2,
                         borderColor: '#ffffff'
                     }]
@@ -1453,46 +803,48 @@
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
-                    plugins: {
-                        legend: { position: 'bottom', labels: { color: '#475569', font: { size: 10 } } }
-                    }
+                    plugins: { legend: { position: 'bottom', labels: { color: '#475569', font: { size: 10 } } } }
                 }
             });
 
-            // Chart 4: CRM Feasible & Closed Mandates
-            const ctx4 = document.getElementById('crmChart').getContext('2d');
-            new Chart(ctx4, {
+            // Chart 3: GA4 Users & Organic Leads
+            new Chart(document.getElementById('ga4Chart').getContext('2d'), {
                 type: 'bar',
                 data: {
-                    labels: ['April 2026', 'May 2026', 'June 2026', 'July 2026'],
+                    labels: ['Nov', 'Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'],
                     datasets: [
                         {
-                            label: 'Feasible Qualified Cases',
-                            data: [11, 23, 49, 92],
-                            backgroundColor: '#059669',
-                            borderRadius: 6
+                            label: 'Total Website Users',
+                            data: [12963, 14230, 15560, 13073, 10106, 10591, 14354, 13475, 14617, 14478, 13292, 11287, 7823],
+                            backgroundColor: '#6366f1',
+                            borderRadius: 5,
+                            yAxisID: 'y'
                         },
                         {
-                            label: 'Mandates Closed (Won)',
-                            data: [29, 37, 43, 42],
-                            backgroundColor: '#d97706',
-                            borderRadius: 6
+                            type: 'line',
+                            label: 'Organic Leads',
+                            data: [393, 234, 297, 168, 167, 151, 200, 208, 181, 177, 205, 196, 108],
+                            borderColor: '#10b981',
+                            borderWidth: 2,
+                            tension: 0.3,
+                            yAxisID: 'y1',
+                            pointRadius: 3.5,
+                            pointBackgroundColor: '#10b981'
                         }
                     ]
                 },
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
-                    plugins: {
-                        legend: { labels: { color: '#475569', font: { size: 11, weight: '600' } } }
-                    },
+                    interaction: { mode: 'index', intersect: false },
+                    plugins: { legend: { labels: { color: '#475569', font: { size: 11, weight: '600' } } } },
                     scales: {
-                        x: { grid: { color: '#f1f5f9' }, ticks: { color: '#64748b', font: { size: 11 } } },
-                        y: { grid: { color: '#f1f5f9' }, ticks: { color: '#64748b', font: { size: 10 } } }
+                        x: { grid: { color: '#f1f5f9' }, ticks: { color: '#64748b', font: { size: 10 } } },
+                        y: { type: 'linear', position: 'left', grid: { color: '#f1f5f9' } },
+                        y1: { type: 'linear', position: 'right', grid: { drawOnChartArea: false } }
                     }
                 }
             });
-
         });
     </script>
 </body>
